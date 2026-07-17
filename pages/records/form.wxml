@@ -30,6 +30,7 @@
 
     <block wx:if="{{type === 'healthObservation'}}">
       <view class="field"><text class="field-label">精神状态</text><input class="input" name="state" placeholder="正常、躲藏、反应慢等" /></view>
+      <view class="field"><text class="field-label">食欲状态</text><input class="input" name="appetite" placeholder="正常、一般、没兴趣" /></view>
       <view class="field"><text class="field-label">异常现象</text><input class="input" name="symptoms" placeholder="只记录现象，不做诊断" /></view>
     </block>
 

@@ -1,4 +1,4 @@
-const { createWxStorageAdapter } = require('../../services/storage/localStorageAdapter')
+const { StorageAccessError, createWxStorageAdapter } = require('../../services/storage/localStorageAdapter')
 const { createCareRepository } = require('../../services/storage/careRepository')
 
 const FILTERS = [
@@ -29,25 +29,36 @@ Page({
   data: {
     filters: FILTERS,
     activeFilter: 'all',
-    records: []
+    records: [],
+    loadError: false
   },
   onShow() {
     this.loadRecords()
   },
   loadRecords() {
     const repo = createCareRepository(createWxStorageAdapter())
-    const profile = repo.getPetProfile()
-    if (!profile) {
-      wx.redirectTo({ url: '/pages/onboarding/index' })
-      return
+    try {
+      const profile = repo.getPetProfile()
+      if (!profile) {
+        wx.redirectTo({ url: '/pages/onboarding/index' })
+        return
+      }
+      const records = repo.listCareRecords(profile.id).map((record) => ({
+        ...record,
+        label: typeLabel(record.type),
+        description: describeRecord(record)
+      }))
+      this.setData({ records: this.filterRecords(records, this.data.activeFilter), loadError: false })
+      this.allRecords = records
+    } catch (error) {
+      if (!(error instanceof StorageAccessError)) throw error
+      this.allRecords = []
+      this.setData({ records: [], loadError: true })
+      wx.showToast({ title: '记录读取失败，请重试', icon: 'none' })
     }
-    const records = repo.listCareRecords(profile.id).map((record) => ({
-      ...record,
-      label: typeLabel(record.type),
-      description: describeRecord(record)
-    }))
-    this.setData({ records: this.filterRecords(records, this.data.activeFilter) })
-    this.allRecords = records
+  },
+  retryLoad() {
+    this.loadRecords()
   },
   filterRecords(records, activeFilter) {
     return activeFilter === 'all' ? records : records.filter((record) => record.type === activeFilter)

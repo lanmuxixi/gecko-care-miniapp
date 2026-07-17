@@ -1,3 +1,7 @@
+/** @typedef {import('../types/core').KnowledgeCard} KnowledgeCard */
+/** @typedef {import('../types/core').KnowledgeSource} KnowledgeSource */
+
+/** @type {Record<string, KnowledgeSource>} */
 const KNOWLEDGE_SOURCES = {
   'rspca-leopard-gecko-care': {
     id: 'rspca-leopard-gecko-care',
@@ -16,6 +20,7 @@ const KNOWLEDGE_SOURCES = {
   }
 }
 
+/** @type {KnowledgeCard[]} */
 const KNOWLEDGE_CARDS = [
   {
     id: 'feeding-basics',
@@ -79,6 +84,7 @@ const KNOWLEDGE_CARDS = [
   }
 ]
 
+/** @param {string} id */
 function getKnowledgeCardById(id) {
   return KNOWLEDGE_CARDS.find((card) => card.id === id)
 }

@@ -1,4 +1,11 @@
 <view class="page home-page stack">
+  <view wx:if="{{loadError}}" class="panel stack error-panel">
+    <view class="section-title">今日照护暂时没加载出来</view>
+    <text class="muted">本机数据读取失败，可以立即重试。</text>
+    <button class="primary-button" bindtap="retryLoad">重新加载</button>
+  </view>
+
+  <block wx:if="{{!loadError && profile}}">
   <view class="hero">
     <view class="eyebrow">{{todayText}}</view>
     <view class="title">{{profile.name}} 今天要做什么？</view>
@@ -48,4 +55,5 @@
       <view class="task-desc">{{item.summary}}</view>
     </view>
   </view>
+  </block>
 </view>

@@ -25,3 +25,37 @@
 .small {
   font-size: 30rpx;
 }
+
+.error-panel {
+  border-color: #d8b15f;
+}
+
+.rule-form,
+.rule-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.rule-form {
+  gap: 24rpx;
+}
+
+.rule-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20rpx;
+}
+
+.rule-field {
+  gap: 10rpx;
+  min-width: 0;
+}
+
+.rule-input {
+  min-height: 68rpx;
+  padding: 12rpx 16rpx;
+}
+
+.rule-save {
+  margin: 0;
+}

@@ -1,7 +1,13 @@
 <view class="page profile-page stack">
   <view class="section-title">我的</view>
 
-  <view wx:if="{{profile}}" class="panel stack">
+  <view wx:if="{{loadError}}" class="panel stack error-panel">
+    <view class="section-title small">本地数据暂时没加载出来</view>
+    <text class="muted">请重试后再查看档案和提醒规则。</text>
+    <button class="primary-button" bindtap="retryLoad">重新加载</button>
+  </view>
+
+  <view wx:elif="{{profile}}" class="panel stack">
     <view class="row">
       <text class="name">{{profile.name}}</text>
       <text class="badge">豹纹守宫</text>
@@ -19,9 +25,27 @@
 
   <view wx:if="{{rule}}" class="panel stack">
     <view class="section-title small">提醒规则</view>
-    <view class="info-row"><text>喂食间隔</text><text>{{rule.feedingIntervalDays}} 天</text></view>
-    <view class="info-row"><text>温湿度记录</text><text>每天</text></view>
-    <view class="info-row"><text>称重间隔</text><text>{{rule.weightCheckIntervalDays}} 天</text></view>
+    <form class="rule-form" bindsubmit="onRuleSubmit">
+      <view class="rule-grid">
+        <label class="rule-field">
+          <text class="field-label">喂食间隔（1-7 天）</text>
+          <input class="input rule-input" name="feedingIntervalDays" type="number" value="{{rule.feedingIntervalDays}}" />
+        </label>
+        <label class="rule-field">
+          <text class="field-label">温度记录（1-2 天）</text>
+          <input class="input rule-input" name="temperatureCheckIntervalDays" type="number" value="{{rule.temperatureCheckIntervalDays}}" />
+        </label>
+        <label class="rule-field">
+          <text class="field-label">湿度记录（1-2 天）</text>
+          <input class="input rule-input" name="humidityCheckIntervalDays" type="number" value="{{rule.humidityCheckIntervalDays}}" />
+        </label>
+        <label class="rule-field">
+          <text class="field-label">称重间隔（7-30 天）</text>
+          <input class="input rule-input" name="weightCheckIntervalDays" type="number" value="{{rule.weightCheckIntervalDays}}" />
+        </label>
+      </view>
+      <button class="primary-button rule-save" form-type="submit">保存提醒规则</button>
+    </form>
   </view>
 
   <view wx:if="{{storageSummary}}" class="panel stack">

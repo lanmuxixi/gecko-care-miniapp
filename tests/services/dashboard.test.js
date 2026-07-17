@@ -38,6 +38,55 @@ module.exports = [
 
     assert.equal(dashboard.tasks.some((task) => task.type === 'temperatureHumidity'), false)
   }),
+  test('temperature task follows the stricter configured environmental interval', () => {
+    const adjustedRule = {
+      ...rule,
+      temperatureCheckIntervalDays: 2,
+      humidityCheckIntervalDays: 1
+    }
+    const dashboard = buildTodayDashboard({
+      profile,
+      rule: adjustedRule,
+      records: [
+        { id: 'record_1', petId: 'pet_1', type: 'temperatureHumidity', recordedAt: '2026-07-16T08:00:00+08:00', payload: { warmZoneC: 31 }, source: 'manual' }
+      ],
+      knowledgeCards: KNOWLEDGE_CARDS,
+      today: '2026-07-17'
+    })
+
+    assert.equal(dashboard.tasks.some((task) => task.type === 'temperatureHumidity'), true)
+  }),
+  test('temperature task stays hidden until the configured interval elapses', () => {
+    const adjustedRule = {
+      ...rule,
+      temperatureCheckIntervalDays: 2,
+      humidityCheckIntervalDays: 2
+    }
+    const dashboard = buildTodayDashboard({
+      profile,
+      rule: adjustedRule,
+      records: [
+        { id: 'record_1', petId: 'pet_1', type: 'temperatureHumidity', recordedAt: '2026-07-16T08:00:00+08:00', payload: { humidityPercent: 35 }, source: 'manual' }
+      ],
+      knowledgeCards: KNOWLEDGE_CARDS,
+      today: '2026-07-17'
+    })
+
+    assert.equal(dashboard.tasks.some((task) => task.type === 'temperatureHumidity'), false)
+  }),
+  test('malformed legacy environmental records do not complete the task', () => {
+    const dashboard = buildTodayDashboard({
+      profile,
+      rule,
+      records: [
+        { id: 'record_1', petId: 'pet_1', type: 'temperatureHumidity', recordedAt: '2026-07-17T08:00:00+08:00', payload: { warmZoneC: 'not-a-number' }, source: 'manual' }
+      ],
+      knowledgeCards: KNOWLEDGE_CARDS,
+      today: '2026-07-17'
+    })
+
+    assert.equal(dashboard.tasks.some((task) => task.type === 'temperatureHumidity'), true)
+  }),
   test('long gap without feeding creates a gentle observation hint', () => {
     const dashboard = buildTodayDashboard({
       profile,

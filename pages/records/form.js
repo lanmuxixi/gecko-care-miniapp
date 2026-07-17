@@ -1,4 +1,4 @@
-const { createWxStorageAdapter } = require('../../services/storage/localStorageAdapter')
+const { StorageAccessError, createWxStorageAdapter } = require('../../services/storage/localStorageAdapter')
 const { createCareRepository } = require('../../services/storage/careRepository')
 const { validateCareRecordInput, normalizeCareRecordInput } = require('../../services/recordValidation')
 
@@ -22,7 +22,14 @@ Page({
   },
   onSubmit(event) {
     const repo = createCareRepository(createWxStorageAdapter())
-    const profile = repo.getPetProfile()
+    let profile
+    try {
+      profile = repo.getPetProfile()
+    } catch (error) {
+      if (!(error instanceof StorageAccessError)) throw error
+      wx.showToast({ title: '数据读取失败，请重试', icon: 'none' })
+      return
+    }
     if (!profile) {
       wx.redirectTo({ url: '/pages/onboarding/index' })
       return
@@ -42,9 +49,14 @@ Page({
       return
     }
 
-    repo.saveCareRecord(normalizeCareRecordInput(input))
-    wx.showToast({ title: '记录已保存', icon: 'success' })
-    wx.navigateBack()
+    try {
+      repo.saveCareRecord(normalizeCareRecordInput(input))
+      wx.showToast({ title: '记录已保存', icon: 'success' })
+      wx.navigateBack()
+    } catch (error) {
+      if (!(error instanceof StorageAccessError)) throw error
+      wx.showToast({ title: '保存失败，请重试', icon: 'none' })
+    }
   },
   buildPayload(values) {
     if (this.data.type === 'feeding') {
@@ -63,6 +75,6 @@ Page({
     if (this.data.type === 'weight') {
       return { grams: values.grams }
     }
-    return { state: values.state, symptoms: values.symptoms }
+    return { state: values.state, appetite: values.appetite, symptoms: values.symptoms }
   }
 })

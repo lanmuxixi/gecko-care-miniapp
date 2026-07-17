@@ -1,4 +1,4 @@
-const { createWxStorageAdapter } = require('../../services/storage/localStorageAdapter')
+const { StorageAccessError, createWxStorageAdapter } = require('../../services/storage/localStorageAdapter')
 const { createCareRepository } = require('../../services/storage/careRepository')
 const { createDefaultCareRule } = require('../../services/defaultRules')
 const { createId } = require('../../services/id')
@@ -46,9 +46,15 @@ Page({
       updatedAt: now.toISOString()
     }
 
+    const rule = createDefaultCareRule({ petId: profile.id, lifeStage, now })
     const repo = createCareRepository(createWxStorageAdapter())
-    repo.savePetProfile(profile)
-    repo.saveCareRule(createDefaultCareRule({ petId: profile.id, lifeStage, now }))
-    wx.switchTab({ url: '/pages/home/index' })
+    try {
+      repo.saveCareRule(rule)
+      repo.savePetProfile(profile)
+      wx.switchTab({ url: '/pages/home/index' })
+    } catch (error) {
+      if (!(error instanceof StorageAccessError)) throw error
+      wx.showToast({ title: '保存失败，请重试', icon: 'none' })
+    }
   }
 })

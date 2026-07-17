@@ -1,3 +1,27 @@
-.page {
-  min-height: 100vh;
+.name {
+  font-size: 40rpx;
+  font-weight: 800;
+}
+
+.badge {
+  border-radius: 999rpx;
+  background: #e7f2ed;
+  padding: 8rpx 18rpx;
+  color: #1f7a5a;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 24rpx;
+  border-top: 1rpx solid #eee9df;
+  padding-top: 18rpx;
+  color: #4f5a52;
+  font-size: 28rpx;
+}
+
+.small {
+  font-size: 30rpx;
 }

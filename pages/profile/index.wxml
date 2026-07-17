@@ -1,1 +1,33 @@
-<view class="page"></view>
+<view class="page profile-page stack">
+  <view class="section-title">我的</view>
+
+  <view wx:if="{{profile}}" class="panel stack">
+    <view class="row">
+      <text class="name">{{profile.name}}</text>
+      <text class="badge">豹纹守宫</text>
+    </view>
+    <view class="info-row"><text>年龄阶段</text><text>{{lifeStageLabel}}</text></view>
+    <view class="info-row"><text>性别</text><text>{{sexLabel}}</text></view>
+    <view class="info-row"><text>到家日期</text><text>{{profile.arrivalDate || '未填写'}}</text></view>
+    <view class="info-row"><text>初始体重</text><text>{{profile.initialWeight || '未填写'}}{{profile.initialWeight ? 'g' : ''}}</text></view>
+  </view>
+
+  <view wx:else class="panel stack">
+    <text class="muted">还没有守宫档案。</text>
+    <button class="primary-button" bindtap="goOnboarding">创建档案</button>
+  </view>
+
+  <view wx:if="{{rule}}" class="panel stack">
+    <view class="section-title small">提醒规则</view>
+    <view class="info-row"><text>喂食间隔</text><text>{{rule.feedingIntervalDays}} 天</text></view>
+    <view class="info-row"><text>温湿度记录</text><text>每天</text></view>
+    <view class="info-row"><text>称重间隔</text><text>{{rule.weightCheckIntervalDays}} 天</text></view>
+  </view>
+
+  <view wx:if="{{storageSummary}}" class="panel stack">
+    <view class="section-title small">本地数据</view>
+    <view class="info-row"><text>存储方式</text><text>本机小程序数据</text></view>
+    <view class="info-row"><text>记录数量</text><text>{{storageSummary.recordCount}}</text></view>
+    <text class="muted">第一版不提供跨设备同步。</text>
+  </view>
+</view>

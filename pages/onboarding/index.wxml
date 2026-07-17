@@ -1,1 +1,40 @@
-<view class="page"></view>
+<view class="page onboarding-page stack">
+  <view class="intro">
+    <view class="eyebrow">第一步</view>
+    <view class="title">给你的守宫建个档案</view>
+    <view class="subtitle">档案会决定默认提醒节奏，之后可以在“我的”里调整。</view>
+  </view>
+
+  <form class="panel stack" bindsubmit="onSubmit">
+    <view class="field">
+      <text class="field-label">名字</text>
+      <input class="input" name="name" placeholder="例如：阿豹" />
+    </view>
+
+    <view class="field">
+      <text class="field-label">年龄阶段</text>
+      <picker mode="selector" range="{{lifeStageOptions}}" range-key="label" value="{{lifeStageIndex}}" bindchange="onLifeStageChange">
+        <view class="picker-value">{{lifeStageOptions[lifeStageIndex].label}}</view>
+      </picker>
+    </view>
+
+    <view class="field">
+      <text class="field-label">性别</text>
+      <picker mode="selector" range="{{sexOptions}}" range-key="label" value="{{sexIndex}}" bindchange="onSexChange">
+        <view class="picker-value">{{sexOptions[sexIndex].label}}</view>
+      </picker>
+    </view>
+
+    <view class="field">
+      <text class="field-label">到家日期</text>
+      <input class="input" name="arrivalDate" placeholder="2026-07-17" />
+    </view>
+
+    <view class="field">
+      <text class="field-label">初始体重（克）</text>
+      <input class="input" name="initialWeight" type="digit" placeholder="可先不填" />
+    </view>
+
+    <button class="primary-button" form-type="submit">进入今日照护</button>
+  </form>
+</view>

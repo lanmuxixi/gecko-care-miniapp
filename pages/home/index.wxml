@@ -1,0 +1,23 @@
+<view class="page home-page">
+  <view class="hero">
+    <view class="eyebrow">Leopard Gecko Care</view>
+    <view class="title">守宫日记</view>
+    <view class="subtitle">先把环境跑起来，下一步我们再一起设计喂食、蜕皮、体重和温湿度记录。</view>
+  </view>
+
+  <view class="setup">
+    <view class="section-title">环境检查</view>
+    <view class="setup-row">
+      <text>小程序基础结构</text>
+      <text class="status">已配置</text>
+    </view>
+    <view class="setup-row">
+      <text>CloudBase 环境</text>
+      <text class="status muted">待填写</text>
+    </view>
+    <view class="setup-row">
+      <text>真实 AppID</text>
+      <text class="status muted">待填写</text>
+    </view>
+  </view>
+</view>

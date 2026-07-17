@@ -1,0 +1,19 @@
+{
+  "name": "leopard-gecko-miniapp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A WeChat Mini Program for leopard gecko care tracking.",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "devtools:open": "/Users/bytedance/Applications/wechatwebdevtools.app/Contents/MacOS/cli open --project . --lang zh",
+    "devtools:login": "/Users/bytedance/Applications/wechatwebdevtools.app/Contents/MacOS/cli login --lang zh",
+    "devtools:build-npm": "/Users/bytedance/Applications/wechatwebdevtools.app/Contents/MacOS/cli build-npm --project . --lang zh",
+    "ci:preview": "miniprogram-ci preview --pp ./ --pkp ./private.key --appid \"$WECHAT_APPID\" --uv 0.1.0 --ud \"local preview\"",
+    "ci:upload": "miniprogram-ci upload --pp ./ --pkp ./private.key --appid \"$WECHAT_APPID\" --uv 0.1.0 --ud \"local upload\""
+  },
+  "devDependencies": {
+    "miniprogram-api-typings": "^5.2.1",
+    "miniprogram-ci": "^2.1.31",
+    "typescript": "^5.9.3"
+  }
+}

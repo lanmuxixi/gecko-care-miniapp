@@ -1,0 +1,57 @@
+.home-page {
+  display: flex;
+  flex-direction: column;
+  gap: 28rpx;
+}
+
+.hero {
+  padding: 44rpx 0 28rpx;
+}
+
+.eyebrow {
+  color: #1f7a5a;
+  font-size: 24rpx;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.title {
+  margin-top: 12rpx;
+  font-size: 56rpx;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.subtitle {
+  margin-top: 18rpx;
+  color: #5f675f;
+  font-size: 29rpx;
+  line-height: 1.55;
+}
+
+.setup {
+  border: 1rpx solid #d9d5ca;
+  border-radius: 8rpx;
+  background: #fffdfa;
+  padding: 28rpx;
+}
+
+.setup-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24rpx;
+  min-height: 72rpx;
+  border-top: 1rpx solid #eee9df;
+  font-size: 28rpx;
+}
+
+.setup-row:first-of-type {
+  margin-top: 18rpx;
+}
+
+.status {
+  color: #1f7a5a;
+  font-weight: 700;
+  white-space: nowrap;
+}

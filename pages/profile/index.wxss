@@ -1,0 +1,61 @@
+.name {
+  font-size: 40rpx;
+  font-weight: 800;
+}
+
+.badge {
+  border-radius: 999rpx;
+  background: #e7f2ed;
+  padding: 8rpx 18rpx;
+  color: #1f7a5a;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 24rpx;
+  border-top: 1rpx solid #eee9df;
+  padding-top: 18rpx;
+  color: #4f5a52;
+  font-size: 28rpx;
+}
+
+.small {
+  font-size: 30rpx;
+}
+
+.error-panel {
+  border-color: #d8b15f;
+}
+
+.rule-form,
+.rule-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.rule-form {
+  gap: 24rpx;
+}
+
+.rule-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20rpx;
+}
+
+.rule-field {
+  gap: 10rpx;
+  min-width: 0;
+}
+
+.rule-input {
+  min-height: 68rpx;
+  padding: 12rpx 16rpx;
+}
+
+.rule-save {
+  margin: 0;
+}

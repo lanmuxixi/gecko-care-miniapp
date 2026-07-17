@@ -1,0 +1,10 @@
+<view class="page knowledge-page stack">
+  <view class="section-title">知识卡</view>
+  <view wx:for="{{cards}}" wx:key="id" class="panel card-row" bindtap="openCard" data-id="{{item.id}}">
+    <view class="row">
+      <view class="card-title">{{item.title}}</view>
+      <text class="badge">{{item.categoryLabel}}</text>
+    </view>
+    <view class="card-summary">{{item.summary}}</view>
+  </view>
+</view>

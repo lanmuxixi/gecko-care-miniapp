@@ -1,0 +1,25 @@
+.card-row {
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+}
+
+.card-title {
+  font-size: 31rpx;
+  font-weight: 700;
+}
+
+.card-summary {
+  color: #5f675f;
+  font-size: 27rpx;
+  line-height: 1.55;
+}
+
+.badge {
+  border-radius: 999rpx;
+  background: #e7f2ed;
+  padding: 8rpx 18rpx;
+  color: #1f7a5a;
+  font-size: 24rpx;
+  font-weight: 700;
+}

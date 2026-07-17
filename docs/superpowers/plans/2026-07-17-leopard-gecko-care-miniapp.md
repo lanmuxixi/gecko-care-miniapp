@@ -2564,7 +2564,7 @@ npm run devtools:open
 
 Run: `rg -n "确诊|治疗方案|疾病判断|跨设备同步|已支持云同步|已支持订阅消息" app.js app.json app.wxss pages services data README.md`
 
-Expected: No output, except README may contain the boundary sentence “不提供兽医诊断、疾病判断或治疗建议”. If README is the only match, keep it because it is a limitation statement.
+Expected: Matches are allowed only when they are explicit limitation statements, such as “不提供跨设备同步” or “不提供兽医诊断、疾病判断或治疗建议”. There must be no copy that claims cloud sync, subscription messages, diagnosis, disease judgment, or treatment support.
 
 - [ ] **Step 7: Commit**
 

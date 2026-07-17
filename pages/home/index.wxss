@@ -1,57 +1,68 @@
-.home-page {
-  display: flex;
-  flex-direction: column;
-  gap: 28rpx;
-}
-
 .hero {
-  padding: 44rpx 0 28rpx;
+  padding: 32rpx 0 8rpx;
 }
 
 .eyebrow {
   color: #1f7a5a;
   font-size: 24rpx;
   font-weight: 700;
-  text-transform: uppercase;
 }
 
 .title {
   margin-top: 12rpx;
-  font-size: 56rpx;
+  font-size: 48rpx;
   font-weight: 800;
-  line-height: 1.1;
+  line-height: 1.16;
 }
 
-.subtitle {
-  margin-top: 18rpx;
+.subtitle,
+.task-desc,
+.hint-message,
+.empty {
   color: #5f675f;
-  font-size: 29rpx;
+  font-size: 27rpx;
   line-height: 1.55;
 }
 
-.setup {
-  border: 1rpx solid #d9d5ca;
-  border-radius: 8rpx;
-  background: #fffdfa;
-  padding: 28rpx;
-}
-
-.setup-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 24rpx;
-  min-height: 72rpx;
+.task-row,
+.knowledge-row,
+.hint-row {
   border-top: 1rpx solid #eee9df;
-  font-size: 28rpx;
+  padding-top: 22rpx;
 }
 
-.setup-row:first-of-type {
-  margin-top: 18rpx;
+.task-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24rpx;
 }
 
-.status {
+.task-title,
+.hint-title {
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.task-action,
+.hint-action {
   color: #1f7a5a;
+  font-size: 26rpx;
   font-weight: 700;
   white-space: nowrap;
+}
+
+.watch-panel {
+  border-color: #d8b15f;
+  background: #fff9ea;
+}
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18rpx;
+}
+
+.error-panel {
+  margin-top: 32rpx;
 }

@@ -126,5 +126,28 @@ module.exports = [
     assert.equal(page.data.profile.name, '阿豹')
     assert.equal(page.data.tasks.length, 3)
     assert.equal(page.data.recommendedKnowledgeCards.length, 3)
+  }),
+  test('record form validates and saves a normalized care record', () => {
+    global.wx = createWxMemory()
+    global.wx.setStorageSync('gecko.petProfile', { id: 'pet_1', name: '阿豹' })
+    const toasts = []
+    const navigatedBack = []
+    global.wx.showToast = (options) => toasts.push(options)
+    global.wx.navigateBack = () => navigatedBack.push(true)
+    const page = loadPage('../../pages/records/form.js')
+
+    page.onLoad({ type: 'weight' })
+    page.onSubmit({ detail: { value: { grams: '42.5', note: '晚饭前称重' } } })
+
+    const records = global.wx.getStorageSync('gecko.careRecords')
+    assert.equal(page.data.title, '体重记录')
+    assert.equal(records.length, 1)
+    assert.equal(records[0].petId, 'pet_1')
+    assert.equal(records[0].type, 'weight')
+    assert.equal(records[0].payload.grams, '42.5')
+    assert.equal(records[0].note, '晚饭前称重')
+    assert.equal(records[0].id.startsWith('record_'), true)
+    assert.equal(toasts[0].title, '记录已保存')
+    assert.equal(navigatedBack.length, 1)
   })
 ]

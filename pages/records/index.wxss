@@ -1,3 +1,42 @@
-.page {
-  min-height: 100vh;
+.add-button {
+  width: 150rpx;
+  margin: 0;
+}
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18rpx;
+}
+
+.record-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 24rpx;
+  border-top: 1rpx solid #eee9df;
+  padding-top: 22rpx;
+}
+
+.record-row:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.record-title {
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.record-desc,
+.record-note,
+.record-date,
+.empty {
+  color: #5f675f;
+  font-size: 25rpx;
+  line-height: 1.5;
+}
+
+.record-date {
+  max-width: 220rpx;
+  text-align: right;
 }

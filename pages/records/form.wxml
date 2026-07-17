@@ -1,1 +1,43 @@
-<view class="page"></view>
+<view class="page form-page stack">
+  <view class="section-title">{{title}}</view>
+
+  <form class="panel stack" bindsubmit="onSubmit">
+    <block wx:if="{{type === 'feeding'}}">
+      <view class="field"><text class="field-label">食物类型</text><input class="input" name="foodType" placeholder="蟋蟀、杜比亚等" /></view>
+      <view class="field"><text class="field-label">数量</text><input class="input" name="quantity" placeholder="例如：3只" /></view>
+      <view class="field"><text class="field-label">食欲状态</text><input class="input" name="appetite" placeholder="正常、一般、没兴趣" /></view>
+      <label class="checkbox-row"><checkbox name="finished" />吃完了</label>
+    </block>
+
+    <block wx:if="{{type === 'temperatureHumidity'}}">
+      <view class="field"><text class="field-label">温区温度 C</text><input class="input" name="warmZoneC" type="digit" placeholder="例如：31" /></view>
+      <view class="field"><text class="field-label">冷区温度 C</text><input class="input" name="coolZoneC" type="digit" placeholder="例如：24" /></view>
+      <view class="field"><text class="field-label">湿度 %</text><input class="input" name="humidityPercent" type="digit" placeholder="例如：35" /></view>
+    </block>
+
+    <block wx:if="{{type === 'stool'}}">
+      <view class="field"><text class="field-label">排便状态</text><input class="input" name="status" placeholder="正常、偏干、偏软等" /></view>
+    </block>
+
+    <block wx:if="{{type === 'shedding'}}">
+      <view class="field"><text class="field-label">是否完整</text><input class="input" name="complete" placeholder="yes / no / unsure" /></view>
+      <view class="field"><text class="field-label">蜕皮备注</text><input class="input" name="sheddingNote" placeholder="脚趾、尾尖、眼周等" /></view>
+    </block>
+
+    <block wx:if="{{type === 'weight'}}">
+      <view class="field"><text class="field-label">体重（克）</text><input class="input" name="grams" type="digit" placeholder="例如：42" /></view>
+    </block>
+
+    <block wx:if="{{type === 'healthObservation'}}">
+      <view class="field"><text class="field-label">精神状态</text><input class="input" name="state" placeholder="正常、躲藏、反应慢等" /></view>
+      <view class="field"><text class="field-label">异常现象</text><input class="input" name="symptoms" placeholder="只记录现象，不做诊断" /></view>
+    </block>
+
+    <view class="field">
+      <text class="field-label">备注</text>
+      <textarea class="textarea" name="note" placeholder="可选" />
+    </view>
+
+    <button class="primary-button" form-type="submit">保存记录</button>
+  </form>
+</view>

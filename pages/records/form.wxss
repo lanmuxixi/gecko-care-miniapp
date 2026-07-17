@@ -1,3 +1,7 @@
-.page {
-  min-height: 100vh;
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  color: #4f5a52;
+  font-size: 28rpx;
 }

@@ -1,6 +1,0 @@
-{
-  "description": "Local developer settings for WeChat DevTools. Replace appid in project.config.json after you create a real Mini Program.",
-  "setting": {
-    "compileHotReLoad": true
-  }
-}

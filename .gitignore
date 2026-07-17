@@ -7,3 +7,4 @@ private.key
 *.log
 .env
 .superpowers/
+project.private.config.json

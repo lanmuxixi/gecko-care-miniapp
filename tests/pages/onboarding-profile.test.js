@@ -34,6 +34,7 @@ function createWxMemory() {
     showToast() {},
     switchTab() {},
     navigateTo() {},
+    navigateBack() {},
     redirectTo() {}
   }
 }
@@ -149,5 +150,25 @@ module.exports = [
     assert.equal(records[0].id.startsWith('record_'), true)
     assert.equal(toasts[0].title, '记录已保存')
     assert.equal(navigatedBack.length, 1)
+  }),
+  test('feeding submission persists completion when checkbox-group is selected', () => {
+    global.wx = createWxMemory()
+    global.wx.setStorageSync('gecko.petProfile', { id: 'pet_1', name: '阿豹' })
+    const page = loadPage('../../pages/records/form.js')
+
+    page.onSubmit({ detail: { value: { foodType: '蟋蟀', finished: ['yes'] } } })
+
+    const records = global.wx.getStorageSync('gecko.careRecords')
+    assert.equal(records[0].payload.finished, true)
+  }),
+  test('feeding submission persists incomplete when checkbox-group is unselected', () => {
+    global.wx = createWxMemory()
+    global.wx.setStorageSync('gecko.petProfile', { id: 'pet_1', name: '阿豹' })
+    const page = loadPage('../../pages/records/form.js')
+
+    page.onSubmit({ detail: { value: { foodType: '蟋蟀', finished: [] } } })
+
+    const records = global.wx.getStorageSync('gecko.careRecords')
+    assert.equal(records[0].payload.finished, false)
   })
 ]

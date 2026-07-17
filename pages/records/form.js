@@ -48,7 +48,8 @@ Page({
   },
   buildPayload(values) {
     if (this.data.type === 'feeding') {
-      return { foodType: values.foodType, quantity: values.quantity, appetite: values.appetite, finished: values.finished === 'on' }
+      const finished = Array.isArray(values.finished) ? values.finished.includes('yes') : values.finished === 'yes'
+      return { foodType: values.foodType, quantity: values.quantity, appetite: values.appetite, finished }
     }
     if (this.data.type === 'temperatureHumidity') {
       return { warmZoneC: values.warmZoneC, coolZoneC: values.coolZoneC, humidityPercent: values.humidityPercent }

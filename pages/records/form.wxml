@@ -6,7 +6,7 @@
       <view class="field"><text class="field-label">食物类型</text><input class="input" name="foodType" placeholder="蟋蟀、杜比亚等" /></view>
       <view class="field"><text class="field-label">数量</text><input class="input" name="quantity" placeholder="例如：3只" /></view>
       <view class="field"><text class="field-label">食欲状态</text><input class="input" name="appetite" placeholder="正常、一般、没兴趣" /></view>
-      <label class="checkbox-row"><checkbox name="finished" />吃完了</label>
+      <checkbox-group name="finished"><label class="checkbox-row"><checkbox value="yes" />吃完了</label></checkbox-group>
     </block>
 
     <block wx:if="{{type === 'temperatureHumidity'}}">

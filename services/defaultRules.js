@@ -52,11 +52,14 @@ function createDefaultCareRule({ petId, lifeStage = 'unknown', now = new Date(),
 
 /** @param {unknown} value @param {number} min @param {number} max */
 function clampNumber(value, min, max) {
-  const numberValue = Number(value)
-  if (Number.isNaN(numberValue)) {
+  if (typeof value === 'string' && value.trim() === '') {
     return min
   }
-  return Math.min(Math.max(numberValue, min), max)
+  const numberValue = Number(value)
+  if (!Number.isFinite(numberValue)) {
+    return min
+  }
+  return Math.min(Math.max(Math.round(numberValue), min), max)
 }
 
 /**

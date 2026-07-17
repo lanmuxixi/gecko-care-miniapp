@@ -15,14 +15,34 @@ function typeLabel(type) {
   return FILTERS.find((filter) => filter.value === type)?.label || '记录'
 }
 
+function hasValue(value) {
+  return value !== undefined && value !== null && (typeof value !== 'string' || value.trim() !== '')
+}
+
+function displayValue(value, fallback = '-') {
+  return hasValue(value) ? String(value) : fallback
+}
+
 function describeRecord(record) {
   const payload = record.payload || {}
-  if (record.type === 'feeding') return `${payload.foodType || '喂食'} ${payload.quantity || ''} ${payload.appetite || ''}`.trim()
-  if (record.type === 'temperatureHumidity') return `温区 ${payload.warmZoneC || '-'}C · 冷区 ${payload.coolZoneC || '-'}C · 湿度 ${payload.humidityPercent || '-'}%`
-  if (record.type === 'weight') return `${payload.grams}g`
-  if (record.type === 'stool') return payload.status || '已记录排便观察'
-  if (record.type === 'shedding') return payload.complete === 'yes' ? '蜕皮完整' : '记录了蜕皮状态'
-  return payload.state || record.note || '已记录观察'
+  if (record.type === 'feeding') {
+    const details = [displayValue(payload.foodType, '喂食'), hasValue(payload.quantity) ? String(payload.quantity) : '', hasValue(payload.appetite) ? String(payload.appetite) : ''].filter(Boolean).join(' ')
+    const completion = hasValue(payload.finished) ? (payload.finished ? '已吃完' : '未吃完') : ''
+    return [details, completion].filter(Boolean).join(' · ')
+  }
+  if (record.type === 'temperatureHumidity') return `温区 ${displayValue(payload.warmZoneC)}C · 冷区 ${displayValue(payload.coolZoneC)}C · 湿度 ${displayValue(payload.humidityPercent)}%`
+  if (record.type === 'weight') return `${displayValue(payload.grams)}g`
+  if (record.type === 'stool') return displayValue(payload.status, '已记录排便观察')
+  if (record.type === 'shedding') {
+    const completion = payload.complete === 'yes' ? '蜕皮完整' : payload.complete === 'no' ? '蜕皮未完整' : hasValue(payload.complete) ? `蜕皮状态 ${payload.complete}` : '记录了蜕皮状态'
+    return [completion, hasValue(payload.note) ? String(payload.note) : ''].filter(Boolean).join(' · ')
+  }
+  const details = [
+    hasValue(payload.state) ? String(payload.state) : '',
+    hasValue(payload.appetite) ? `食欲 ${payload.appetite}` : '',
+    hasValue(payload.symptoms) ? `症状 ${payload.symptoms}` : ''
+  ].filter(Boolean)
+  return details.join(' · ') || record.note || '已记录观察'
 }
 
 Page({

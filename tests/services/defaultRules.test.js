@@ -40,5 +40,31 @@ module.exports = [
     assert.equal(clamped.temperatureCheckIntervalDays, 1)
     assert.equal(clamped.humidityCheckIntervalDays, 1)
     assert.equal(clamped.weightCheckIntervalDays, 30)
+  }),
+  test('clampCareRuleAdjustments rounds decimal reminder intervals before clamping', () => {
+    const clamped = clampCareRuleAdjustments({
+      feedingIntervalDays: '2.6',
+      temperatureCheckIntervalDays: '1.6',
+      humidityCheckIntervalDays: '1.4',
+      weightCheckIntervalDays: '14.5'
+    })
+
+    assert.equal(clamped.feedingIntervalDays, 3)
+    assert.equal(clamped.temperatureCheckIntervalDays, 2)
+    assert.equal(clamped.humidityCheckIntervalDays, 1)
+    assert.equal(clamped.weightCheckIntervalDays, 15)
+  }),
+  test('clampCareRuleAdjustments uses minimums for empty and non-finite reminder intervals', () => {
+    const clamped = clampCareRuleAdjustments({
+      feedingIntervalDays: '',
+      temperatureCheckIntervalDays: Infinity,
+      humidityCheckIntervalDays: 'not-a-number',
+      weightCheckIntervalDays: null
+    })
+
+    assert.equal(clamped.feedingIntervalDays, 1)
+    assert.equal(clamped.temperatureCheckIntervalDays, 1)
+    assert.equal(clamped.humidityCheckIntervalDays, 1)
+    assert.equal(clamped.weightCheckIntervalDays, 7)
   })
 ]

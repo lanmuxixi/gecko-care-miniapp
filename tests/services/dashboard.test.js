@@ -101,6 +101,28 @@ module.exports = [
     assert.equal(dashboard.riskHints.some((hint) => hint.type === 'feedingGap'), true)
     assert.equal(dashboard.riskHints.find((hint) => hint.type === 'feedingGap').message.includes('确诊'), false)
   }),
+  test('no feeding records use arrival date as the feeding-gap baseline', () => {
+    const dashboard = buildTodayDashboard({
+      profile,
+      rule,
+      records: [],
+      knowledgeCards: KNOWLEDGE_CARDS,
+      today: '2026-07-17'
+    })
+
+    assert.equal(dashboard.riskHints.some((hint) => hint.type === 'feedingGap'), true)
+  }),
+  test('no feeding records do not create a feeding-gap hint before the baseline interval elapses', () => {
+    const dashboard = buildTodayDashboard({
+      profile: { ...profile, arrivalDate: '', createdAt: '2026-07-15T08:00:00+08:00' },
+      rule,
+      records: [],
+      knowledgeCards: KNOWLEDGE_CARDS,
+      today: '2026-07-17'
+    })
+
+    assert.equal(dashboard.riskHints.some((hint) => hint.type === 'feedingGap'), false)
+  }),
   test('two latest temperatureHumidity records outside range create hint', () => {
     const dashboard = buildTodayDashboard({
       profile,

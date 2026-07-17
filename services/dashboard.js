@@ -123,14 +123,15 @@ function buildTasks({ profile, rule, records, today }) {
   return tasks
 }
 
-/** @param {{rule: CareRule, records: CareRecord[], today: DateInput}} input */
-function buildRiskHints({ rule, records, today }) {
+/** @param {{profile: PetProfile, rule: CareRule, records: CareRecord[], today: DateInput}} input */
+function buildRiskHints({ profile, rule, records, today }) {
   const hints = []
   const latestFeeding = latestRecord(records, 'feeding')
   const temperatureRecords = environmentalRecords(records)
   const weightRecords = recordsOfType(records, 'weight')
+  const feedingBaseline = latestFeeding?.recordedAt || profile.arrivalDate || profile.createdAt
 
-  if (latestFeeding && daysBetween(latestFeeding.recordedAt, today) >= rule.feedingIntervalDays + 2) {
+  if (feedingBaseline && Number.isFinite(new Date(feedingBaseline).getTime()) && daysBetween(feedingBaseline, today) >= rule.feedingIntervalDays + 2) {
     hints.push({
       id: `hint-feedingGap-${formatLocalDate(today)}`,
       type: 'feedingGap',
@@ -205,7 +206,7 @@ function buildTodayDashboard({ profile, rule, records = [], knowledgeCards = [],
   }
 
   const tasks = buildTasks({ profile, rule, records, today })
-  const riskHints = buildRiskHints({ rule, records, today })
+  const riskHints = buildRiskHints({ profile, rule, records, today })
 
   return {
     requiresProfile: false,

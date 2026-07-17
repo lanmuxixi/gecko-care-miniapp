@@ -23,6 +23,20 @@ function displayValue(value, fallback = '-') {
   return hasValue(value) ? String(value) : fallback
 }
 
+function padTimePart(value) {
+  return String(value).padStart(2, '0')
+}
+
+function formatRecordedAt(value) {
+  const date = new Date(value)
+  if (!Number.isFinite(date.getTime())) return displayValue(value)
+  const month = padTimePart(date.getMonth() + 1)
+  const day = padTimePart(date.getDate())
+  const hour = padTimePart(date.getHours())
+  const minute = padTimePart(date.getMinutes())
+  return `${month}-${day} ${hour}:${minute}`
+}
+
 function describeRecord(record) {
   const payload = record.payload || {}
   if (record.type === 'feeding') {
@@ -66,6 +80,7 @@ Page({
       const records = repo.listCareRecords(profile.id).map((record) => ({
         ...record,
         label: typeLabel(record.type),
+        displayRecordedAt: formatRecordedAt(record.recordedAt),
         description: describeRecord(record)
       }))
       this.setData({ records: this.filterRecords(records, this.data.activeFilter), loadError: false })

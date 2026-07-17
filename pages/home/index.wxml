@@ -1,0 +1,59 @@
+<view class="page home-page stack">
+  <view wx:if="{{loadError}}" class="panel stack error-panel">
+    <view class="section-title">今日照护暂时没加载出来</view>
+    <text class="muted">本机数据读取失败，可以立即重试。</text>
+    <button class="primary-button" bindtap="retryLoad">重新加载</button>
+  </view>
+
+  <block wx:if="{{!loadError && profile}}">
+  <view class="hero">
+    <view class="eyebrow">{{todayText}}</view>
+    <view class="title">{{profile.name}} 今天要做什么？</view>
+    <view class="subtitle">看一眼任务，顺手记一笔，慢慢就有自己的照护节奏。</view>
+  </view>
+
+  <view class="panel stack">
+    <view class="row">
+      <view class="section-title">今日任务</view>
+      <text class="muted">{{tasks.length}} 项</text>
+    </view>
+    <view wx:if="{{tasks.length === 0}}" class="empty">今天的核心记录已经完成。</view>
+    <view wx:for="{{tasks}}" wx:key="id" class="task-row" bindtap="openRecordForm" data-type="{{item.relatedRecordType}}">
+      <view>
+        <view class="task-title">{{item.title}}</view>
+        <view class="task-desc">{{item.description}}</view>
+      </view>
+      <text class="task-action">记录</text>
+    </view>
+  </view>
+
+  <view wx:if="{{riskHints.length}}" class="panel stack watch-panel">
+    <view class="section-title">需要留意</view>
+    <view wx:for="{{riskHints}}" wx:key="id" class="hint-row" bindtap="openKnowledge" data-id="{{item.relatedKnowledgeCardId}}">
+      <view class="hint-title">{{item.title}}</view>
+      <view class="hint-message">{{item.message}}</view>
+      <view class="hint-action">{{item.suggestedAction}}</view>
+    </view>
+  </view>
+
+  <view class="panel stack">
+    <view class="section-title">快速记录</view>
+    <view class="quick-grid">
+      <button class="secondary-button" bindtap="openRecordForm" data-type="feeding">喂食</button>
+      <button class="secondary-button" bindtap="openRecordForm" data-type="temperatureHumidity">温湿度</button>
+      <button class="secondary-button" bindtap="openRecordForm" data-type="stool">排便</button>
+      <button class="secondary-button" bindtap="openRecordForm" data-type="shedding">蜕皮</button>
+      <button class="secondary-button" bindtap="openRecordForm" data-type="weight">体重</button>
+      <button class="secondary-button" bindtap="openRecordForm" data-type="healthObservation">观察</button>
+    </view>
+  </view>
+
+  <view wx:if="{{recommendedKnowledgeCards.length}}" class="panel stack">
+    <view class="section-title">推荐知识卡</view>
+    <view wx:for="{{recommendedKnowledgeCards}}" wx:key="id" class="knowledge-row" bindtap="openKnowledge" data-id="{{item.id}}">
+      <view class="task-title">{{item.title}}</view>
+      <view class="task-desc">{{item.summary}}</view>
+    </view>
+  </view>
+  </block>
+</view>

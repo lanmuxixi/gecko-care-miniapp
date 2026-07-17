@@ -1,0 +1,10 @@
+node_modules/
+miniprogram_npm/
+.npm-cache/
+dist/
+.DS_Store
+private.key
+*.log
+.env
+.superpowers/
+project.private.config.json

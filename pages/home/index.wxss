@@ -1,0 +1,68 @@
+.hero {
+  padding: 32rpx 0 8rpx;
+}
+
+.eyebrow {
+  color: #1f7a5a;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.title {
+  margin-top: 12rpx;
+  font-size: 48rpx;
+  font-weight: 800;
+  line-height: 1.16;
+}
+
+.subtitle,
+.task-desc,
+.hint-message,
+.empty {
+  color: #5f675f;
+  font-size: 27rpx;
+  line-height: 1.55;
+}
+
+.task-row,
+.knowledge-row,
+.hint-row {
+  border-top: 1rpx solid #eee9df;
+  padding-top: 22rpx;
+}
+
+.task-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24rpx;
+}
+
+.task-title,
+.hint-title {
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.task-action,
+.hint-action {
+  color: #1f7a5a;
+  font-size: 26rpx;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.watch-panel {
+  border-color: #d8b15f;
+  background: #fff9ea;
+}
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18rpx;
+}
+
+.error-panel {
+  margin-top: 32rpx;
+}

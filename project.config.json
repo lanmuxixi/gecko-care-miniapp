@@ -1,0 +1,17 @@
+{
+  "appid": "touristappid",
+  "projectname": "leopard-gecko-care",
+  "compileType": "miniprogram",
+  "libVersion": "3.8.12",
+  "setting": {
+    "useCompilerPlugins": false,
+    "es6": true,
+    "enhance": true,
+    "minified": true,
+    "postcss": true,
+    "uglifyFileName": false,
+    "urlCheck": false
+  },
+  "condition": {},
+  "cloudfunctionRoot": "cloudfunctions/"
+}

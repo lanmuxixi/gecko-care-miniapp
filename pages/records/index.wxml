@@ -1,0 +1,39 @@
+<view class="page records-page stack">
+  <view class="row">
+    <view class="section-title">饲养记录</view>
+    <button class="primary-button add-button" bindtap="createRecord" data-type="feeding">新增</button>
+  </view>
+
+  <view wx:if="{{loadError}}" class="panel stack error-panel">
+    <view class="section-title small">记录暂时没加载出来</view>
+    <text class="muted">本机数据读取失败，可以立即重试。</text>
+    <button class="primary-button" bindtap="retryLoad">重新加载</button>
+  </view>
+
+  <view wx:if="{{!loadError}}" class="chip-row">
+    <view wx:for="{{filters}}" wx:key="value" class="chip {{activeFilter === item.value ? 'active' : ''}}" bindtap="chooseFilter" data-value="{{item.value}}">
+      {{item.label}}
+    </view>
+  </view>
+
+  <view wx:if="{{!loadError}}" class="quick-grid">
+    <button class="secondary-button" bindtap="createRecord" data-type="feeding">喂食</button>
+    <button class="secondary-button" bindtap="createRecord" data-type="temperatureHumidity">温湿度</button>
+    <button class="secondary-button" bindtap="createRecord" data-type="stool">排便</button>
+    <button class="secondary-button" bindtap="createRecord" data-type="shedding">蜕皮</button>
+    <button class="secondary-button" bindtap="createRecord" data-type="weight">体重</button>
+    <button class="secondary-button" bindtap="createRecord" data-type="healthObservation">观察</button>
+  </view>
+
+  <view wx:if="{{!loadError}}" class="panel stack">
+    <view wx:if="{{records.length === 0}}" class="empty">还没有这类记录。</view>
+    <view wx:for="{{records}}" wx:key="id" class="record-row">
+      <view class="record-main">
+        <view class="record-title">{{item.label}}</view>
+        <view class="record-desc">{{item.description}}</view>
+        <view class="record-note" wx:if="{{item.note}}">{{item.note}}</view>
+      </view>
+      <text class="record-date">{{item.recordedAt}}</text>
+    </view>
+  </view>
+</view>

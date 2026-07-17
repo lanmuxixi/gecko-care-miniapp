@@ -1,0 +1,57 @@
+<view class="page profile-page stack">
+  <view class="section-title">我的</view>
+
+  <view wx:if="{{loadError}}" class="panel stack error-panel">
+    <view class="section-title small">本地数据暂时没加载出来</view>
+    <text class="muted">请重试后再查看档案和提醒规则。</text>
+    <button class="primary-button" bindtap="retryLoad">重新加载</button>
+  </view>
+
+  <view wx:elif="{{profile}}" class="panel stack">
+    <view class="row">
+      <text class="name">{{profile.name}}</text>
+      <text class="badge">豹纹守宫</text>
+    </view>
+    <view class="info-row"><text>年龄阶段</text><text>{{lifeStageLabel}}</text></view>
+    <view class="info-row"><text>性别</text><text>{{sexLabel}}</text></view>
+    <view class="info-row"><text>到家日期</text><text>{{profile.arrivalDate || '未填写'}}</text></view>
+    <view class="info-row"><text>初始体重</text><text>{{profile.initialWeight || '未填写'}}{{profile.initialWeight ? 'g' : ''}}</text></view>
+  </view>
+
+  <view wx:else class="panel stack">
+    <text class="muted">还没有守宫档案。</text>
+    <button class="primary-button" bindtap="goOnboarding">创建档案</button>
+  </view>
+
+  <view wx:if="{{rule}}" class="panel stack">
+    <view class="section-title small">提醒规则</view>
+    <form class="rule-form" bindsubmit="onRuleSubmit">
+      <view class="rule-grid">
+        <label class="rule-field">
+          <text class="field-label">喂食间隔（1-7 天）</text>
+          <input class="input rule-input" name="feedingIntervalDays" type="number" value="{{rule.feedingIntervalDays}}" />
+        </label>
+        <label class="rule-field">
+          <text class="field-label">温度记录（1-2 天）</text>
+          <input class="input rule-input" name="temperatureCheckIntervalDays" type="number" value="{{rule.temperatureCheckIntervalDays}}" />
+        </label>
+        <label class="rule-field">
+          <text class="field-label">湿度记录（1-2 天）</text>
+          <input class="input rule-input" name="humidityCheckIntervalDays" type="number" value="{{rule.humidityCheckIntervalDays}}" />
+        </label>
+        <label class="rule-field">
+          <text class="field-label">称重间隔（7-30 天）</text>
+          <input class="input rule-input" name="weightCheckIntervalDays" type="number" value="{{rule.weightCheckIntervalDays}}" />
+        </label>
+      </view>
+      <button class="primary-button rule-save" form-type="submit">保存提醒规则</button>
+    </form>
+  </view>
+
+  <view wx:if="{{storageSummary}}" class="panel stack">
+    <view class="section-title small">本地数据</view>
+    <view class="info-row"><text>存储方式</text><text>本机小程序数据</text></view>
+    <view class="info-row"><text>记录数量</text><text>{{storageSummary.recordCount}}</text></view>
+    <text class="muted">第一版不提供跨设备同步。</text>
+  </view>
+</view>

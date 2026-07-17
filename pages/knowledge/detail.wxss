@@ -1,3 +1,24 @@
-.page {
-  min-height: 100vh;
+.detail-title {
+  font-size: 42rpx;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.summary,
+.body,
+.reference-row {
+  color: #4f5a52;
+  font-size: 28rpx;
+  line-height: 1.6;
+}
+
+.small {
+  font-size: 30rpx;
+}
+
+.reference-url {
+  margin-top: 6rpx;
+  color: #1f7a5a;
+  font-size: 24rpx;
+  word-break: break-all;
 }

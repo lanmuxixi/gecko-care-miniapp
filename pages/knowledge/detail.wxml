@@ -1,1 +1,29 @@
-<view class="page"></view>
+<view class="page knowledge-detail-page stack" wx:if="{{card}}">
+  <view class="panel stack">
+    <view class="detail-title">{{card.title}}</view>
+    <view class="summary">{{card.summary}}</view>
+  </view>
+
+  <view class="panel stack">
+    <view class="section-title small">为什么</view>
+    <view class="body">{{card.why}}</view>
+  </view>
+
+  <view class="panel stack">
+    <view class="section-title small">怎么做</view>
+    <view class="body">{{card.howTo}}</view>
+  </view>
+
+  <view class="panel stack">
+    <view class="section-title small">什么时候需要重视</view>
+    <view class="body">{{card.whenToWatch}}</view>
+  </view>
+
+  <view class="panel stack">
+    <view class="section-title small">内容来源</view>
+    <view wx:for="{{references}}" wx:key="id" class="reference-row">
+      <view>{{item.title}}</view>
+      <view class="reference-url">{{item.url}}</view>
+    </view>
+  </view>
+</view>

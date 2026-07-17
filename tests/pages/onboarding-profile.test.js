@@ -33,7 +33,8 @@ function createWxMemory() {
     },
     showToast() {},
     switchTab() {},
-    navigateTo() {}
+    navigateTo() {},
+    redirectTo() {}
   }
 }
 
@@ -89,5 +90,41 @@ module.exports = [
     assert.equal(page.data.lifeStageLabel, '幼体')
     assert.equal(page.data.sexLabel, '公')
     assert.deepEqual(page.data.storageSummary, { mode: 'local', recordCount: 1, hasProfile: true })
+  }),
+  test('home redirects to onboarding when no profile exists', () => {
+    global.wx = createWxMemory()
+    const page = loadPage('../../pages/home/index.js')
+    const redirectedTo = []
+    global.wx.redirectTo = ({ url }) => redirectedTo.push(url)
+
+    page.onShow()
+
+    assert.deepEqual(redirectedTo, ['/pages/onboarding/index'])
+  }),
+  test('home builds today dashboard data from saved care data', () => {
+    global.wx = createWxMemory()
+    global.wx.setStorageSync('gecko.petProfile', {
+      id: 'pet_1',
+      name: '阿豹',
+      species: 'leopardGecko',
+      lifeStage: 'adult'
+    })
+    global.wx.setStorageSync('gecko.careRules', [{
+      id: 'rule_1',
+      petId: 'pet_1',
+      feedingIntervalDays: 5,
+      weightCheckIntervalDays: 14,
+      weightDropWatchPercent: 10,
+      temperatureRange: { warmZoneC: { min: 30, max: 32 }, coolZoneC: { min: 24, max: 27 } },
+      humidityRange: { ambientPercent: { min: 30, max: 40 } }
+    }])
+    global.wx.setStorageSync('gecko.careRecords', [])
+    const page = loadPage('../../pages/home/index.js')
+
+    page.onShow()
+
+    assert.equal(page.data.profile.name, '阿豹')
+    assert.equal(page.data.tasks.length, 3)
+    assert.equal(page.data.recommendedKnowledgeCards.length, 3)
   })
 ]

@@ -5,6 +5,7 @@
   "description": "A WeChat Mini Program for leopard gecko care tracking.",
   "scripts": {
     "typecheck": "tsc --noEmit",
+    "test": "node tests/run-unit-tests.js",
     "devtools:open": "/Users/bytedance/Applications/wechatwebdevtools.app/Contents/MacOS/cli open --project . --lang zh",
     "devtools:login": "/Users/bytedance/Applications/wechatwebdevtools.app/Contents/MacOS/cli login --lang zh",
     "devtools:build-npm": "/Users/bytedance/Applications/wechatwebdevtools.app/Contents/MacOS/cli build-npm --project . --lang zh",

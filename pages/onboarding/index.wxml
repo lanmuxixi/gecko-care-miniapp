@@ -27,7 +27,9 @@
 
     <view class="field">
       <text class="field-label">到家日期</text>
-      <input class="input" name="arrivalDate" placeholder="2026-07-17" />
+      <picker mode="date" name="arrivalDate" value="{{arrivalDate}}" bindchange="onArrivalDateChange">
+        <view class="picker-value">{{arrivalDate || '请选择日期'}}</view>
+      </picker>
     </view>
 
     <view class="field">

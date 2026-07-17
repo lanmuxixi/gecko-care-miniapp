@@ -19,6 +19,12 @@ function latestRecord(records, type) {
   return recordsOfType(records, type)[0] || null
 }
 
+/** @param {unknown} value */
+function isParseableDate(value) {
+  const dateValue = typeof value === 'string' || typeof value === 'number' || value instanceof Date ? value : ''
+  return hasValue(dateValue) && Number.isFinite(new Date(dateValue).getTime())
+}
+
 const ENVIRONMENT_FIELDS = ['warmZoneC', 'coolZoneC', 'humidityPercent']
 
 /** @param {unknown} value */
@@ -129,9 +135,9 @@ function buildRiskHints({ profile, rule, records, today }) {
   const latestFeeding = latestRecord(records, 'feeding')
   const temperatureRecords = environmentalRecords(records)
   const weightRecords = recordsOfType(records, 'weight')
-  const feedingBaseline = latestFeeding?.recordedAt || profile.arrivalDate || profile.createdAt
+  const feedingBaseline = [latestFeeding?.recordedAt, profile.arrivalDate, profile.createdAt].find(isParseableDate)
 
-  if (feedingBaseline && Number.isFinite(new Date(feedingBaseline).getTime()) && daysBetween(feedingBaseline, today) >= rule.feedingIntervalDays + 2) {
+  if (feedingBaseline && daysBetween(feedingBaseline, today) >= rule.feedingIntervalDays + 2) {
     hints.push({
       id: `hint-feedingGap-${formatLocalDate(today)}`,
       type: 'feedingGap',

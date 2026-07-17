@@ -112,6 +112,28 @@ module.exports = [
 
     assert.equal(dashboard.riskHints.some((hint) => hint.type === 'feedingGap'), true)
   }),
+  test('malformed arrival date falls back to an old createdAt for feeding-gap hint', () => {
+    const dashboard = buildTodayDashboard({
+      profile: { ...profile, arrivalDate: 'not-a-date', createdAt: '2026-07-01T08:00:00+08:00' },
+      rule,
+      records: [],
+      knowledgeCards: KNOWLEDGE_CARDS,
+      today: '2026-07-17'
+    })
+
+    assert.equal(dashboard.riskHints.some((hint) => hint.type === 'feedingGap'), true)
+  }),
+  test('malformed arrival date with recent createdAt does not create a premature feeding-gap hint', () => {
+    const dashboard = buildTodayDashboard({
+      profile: { ...profile, arrivalDate: 'not-a-date', createdAt: '2026-07-15T08:00:00+08:00' },
+      rule,
+      records: [],
+      knowledgeCards: KNOWLEDGE_CARDS,
+      today: '2026-07-17'
+    })
+
+    assert.equal(dashboard.riskHints.some((hint) => hint.type === 'feedingGap'), false)
+  }),
   test('no feeding records do not create a feeding-gap hint before the baseline interval elapses', () => {
     const dashboard = buildTodayDashboard({
       profile: { ...profile, arrivalDate: '', createdAt: '2026-07-15T08:00:00+08:00' },

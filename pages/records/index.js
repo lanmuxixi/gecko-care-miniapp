@@ -42,7 +42,7 @@ function describeRecord(record) {
     hasValue(payload.appetite) ? `食欲 ${payload.appetite}` : '',
     hasValue(payload.symptoms) ? `症状 ${payload.symptoms}` : ''
   ].filter(Boolean)
-  return details.join(' · ') || record.note || '已记录观察'
+  return details.join(' · ') || '已记录观察'
 }
 
 Page({

@@ -3,6 +3,11 @@ const { createCareRepository } = require('../../services/storage/careRepository'
 const { createDefaultCareRule } = require('../../services/defaultRules')
 const { createId } = require('../../services/id')
 
+function normalizeArrivalDate(value) {
+  const arrivalDate = typeof value === 'string' ? value.trim() : ''
+  return arrivalDate && Number.isFinite(new Date(arrivalDate).getTime()) ? arrivalDate : ''
+}
+
 Page({
   data: {
     lifeStageOptions: [
@@ -16,13 +21,17 @@ Page({
       { label: '母', value: 'female' }
     ],
     lifeStageIndex: 2,
-    sexIndex: 0
+    sexIndex: 0,
+    arrivalDate: ''
   },
   onLifeStageChange(event) {
     this.setData({ lifeStageIndex: Number(event.detail.value) })
   },
   onSexChange(event) {
     this.setData({ sexIndex: Number(event.detail.value) })
+  },
+  onArrivalDateChange(event) {
+    this.setData({ arrivalDate: event.detail.value })
   },
   onSubmit(event) {
     const values = event.detail.value
@@ -40,7 +49,7 @@ Page({
       species: 'leopardGecko',
       sex: this.data.sexOptions[this.data.sexIndex].value,
       lifeStage,
-      arrivalDate: values.arrivalDate || '',
+      arrivalDate: normalizeArrivalDate(values.arrivalDate),
       initialWeight: values.initialWeight ? Number(values.initialWeight) : null,
       createdAt: now.toISOString(),
       updatedAt: now.toISOString()

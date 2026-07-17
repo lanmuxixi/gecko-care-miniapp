@@ -55,5 +55,19 @@ module.exports = [
     assert.equal(page.data.records[0].description, '蟋蟀 0 一般 · 未吃完')
     assert.equal(page.data.records[1].description, '蜕皮完整 · 脚趾检查正常')
     assert.equal(page.data.records[2].description, '精神正常 · 食欲 一般 · 症状 无明显异常')
+  }),
+  test('note-only health observation uses a generic summary without duplicating the note', () => {
+    global.wx = createWxMemory()
+    global.wx.setStorageSync('gecko.petProfile', { id: 'pet_1', name: '阿豹' })
+    global.wx.setStorageSync('gecko.careRecords', [{
+      id: 'health_1', petId: 'pet_1', type: 'healthObservation', recordedAt: '2026-07-17T08:00:00+08:00',
+      payload: {}, note: '今天活动量不错', source: 'manual'
+    }])
+    const page = loadPage('../../pages/records/index.js')
+
+    page.onShow()
+
+    assert.equal(page.data.records[0].description, '已记录观察')
+    assert.equal(page.data.records[0].note, '今天活动量不错')
   })
 ]

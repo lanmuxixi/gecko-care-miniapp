@@ -4,18 +4,35 @@ const {
 } = require('../data/knowledgeCards')
 const { daysBetween } = require('./date')
 
+/** @typedef {import('../types/core').CareRecord} CareRecord */
+/** @typedef {import('../types/core').DateInput} DateInput */
+/** @typedef {import('../types/core').KnowledgeSnippet} KnowledgeSnippet */
+/** @typedef {import('../types/core').KnowledgeTopic} KnowledgeTopic */
+/** @typedef {import('../types/core').PetProfile} PetProfile */
+/** @typedef {import('../types/core').RecommendedKnowledgeSnippet} RecommendedKnowledgeSnippet */
+/** @typedef {import('../types/core').RecordType} RecordType */
+
+/** @typedef {{type: string, relatedRecordType?: string}} KnowledgeTask */
+/** @typedef {{type: string}} KnowledgeRiskHint */
+/** @typedef {{topics?: KnowledgeTopic[], snippets?: KnowledgeSnippet[]}} SearchOptions */
+/** @typedef {{tasks?: KnowledgeTask[], riskHints?: KnowledgeRiskHint[], profile?: PetProfile | null, records?: CareRecord[], today?: DateInput, topics?: KnowledgeTopic[], snippets?: KnowledgeSnippet[], limit?: number}} RecommendationInput */
+
+/** @param {KnowledgeTopic[]} topics */
 function topicMap(topics) {
   return new Map(topics.map((topic) => [topic.id, topic]))
 }
 
+/** @param {string} query */
 function normalizeQuery(query) {
   return String(query || '').trim().toLowerCase()
 }
 
+/** @param {unknown} value @param {string} query */
 function includesText(value, query) {
   return String(value || '').toLowerCase().includes(query)
 }
 
+/** @param {RecommendedKnowledgeSnippet[]} items */
 function uniqueById(items) {
   const seen = new Set()
   const result = []
@@ -27,6 +44,7 @@ function uniqueById(items) {
   return result
 }
 
+/** @param {KnowledgeSnippet} snippet @param {KnowledgeTopic[]} topics @param {string} reason @returns {RecommendedKnowledgeSnippet} */
 function withTopic(snippet, topics, reason) {
   const topic = topicMap(topics).get(snippet.topicId)
   return {
@@ -36,22 +54,27 @@ function withTopic(snippet, topics, reason) {
   }
 }
 
+/** @param {KnowledgeTopic[]} topics @returns {KnowledgeTopic[]} */
 function listBeginnerTopics(topics = KNOWLEDGE_TOPICS) {
   return [...topics].sort((left, right) => left.beginnerPriority - right.beginnerPriority)
 }
 
+/** @param {string} topicId @param {KnowledgeSnippet[]} snippets @returns {KnowledgeSnippet[]} */
 function listSnippetsByTopicId(topicId, snippets = KNOWLEDGE_SNIPPETS) {
   return snippets.filter((snippet) => snippet.topicId === topicId)
 }
 
+/** @param {RecordType} recordType @param {KnowledgeSnippet[]} snippets @returns {KnowledgeSnippet[]} */
 function listSnippetsByRecordType(recordType, snippets = KNOWLEDGE_SNIPPETS) {
   return snippets.filter((snippet) => snippet.relatedRecordTypes.includes(recordType))
 }
 
+/** @param {string} riskHintType @param {KnowledgeSnippet[]} snippets @returns {KnowledgeSnippet[]} */
 function listSnippetsByRiskHintType(riskHintType, snippets = KNOWLEDGE_SNIPPETS) {
   return snippets.filter((snippet) => snippet.relatedRiskHintTypes.includes(riskHintType))
 }
 
+/** @param {string} query @param {SearchOptions} options @returns {KnowledgeTopic[] | import('../types/core').KnowledgeSearchResult[]} */
 function searchKnowledge(query, options = {}) {
   const topics = options.topics || KNOWLEDGE_TOPICS
   const snippets = options.snippets || KNOWLEDGE_SNIPPETS
@@ -97,10 +120,11 @@ function searchKnowledge(query, options = {}) {
       if (score === 0) return null
       return { topic, snippet, score, matchedFields: matches }
     })
-    .filter(Boolean)
+    .filter((result) => result !== null)
     .sort((left, right) => right.score - left.score || left.topic.beginnerPriority - right.topic.beginnerPriority)
 }
 
+/** @param {PetProfile | null} profile @param {DateInput} today @returns {boolean} */
 function isWithinFirstSevenDays(profile, today) {
   if (!profile) return false
   const baseline = profile.arrivalDate || profile.createdAt
@@ -109,6 +133,7 @@ function isWithinFirstSevenDays(profile, today) {
   return elapsed >= 0 && elapsed <= 6
 }
 
+/** @param {RecommendationInput} input @returns {RecommendedKnowledgeSnippet[]} */
 function recommendKnowledgeSnippets(input = {}) {
   const tasks = input.tasks || []
   const riskHints = input.riskHints || []

@@ -1,0 +1,42 @@
+# Task 3 Report: Snippet Recommendations on Dashboard
+
+## Status
+
+Implemented and committed Task 3.
+
+## Changes
+
+- `services/dashboard.js` now returns `recommendedKnowledgeSnippets` from `recommendKnowledgeSnippets`, accepts structured topics and snippets, and preserves `recommendedKnowledgeCards`.
+- `pages/home/index.js` supplies structured knowledge data, stores snippet recommendations, clears them after storage failures, and routes snippet detail links by `snippetId`.
+- `pages/home/index.wxml` renders snippet recommendations before the compatible knowledge-card fallback.
+- `tests/services/dashboard.test.js` covers risk-hint snippet priority over task snippets.
+
+## TDD Evidence
+
+- Added the requested dashboard test before the implementation.
+- Confirmed it failed because `recommendedKnowledgeSnippets` was missing.
+- After integration, the test revealed dashboard risk-hint ordering put a feeding snippet before the temperature-risk snippet; ordering temperature-risk hints before feeding-gap hints made the specified behavior pass.
+
+## Verification
+
+- `npm test -- tests/services/dashboard.test.js tests/services/knowledgeSearch.test.js`: passed, 23 tests.
+- `git diff --check`: passed.
+- `npm run typecheck`: failed on pre-existing implicit-`any` and untyped-input errors in `services/knowledgeSearch.js`. That file is outside the allowed Task 3 files and was not modified.
+
+## Commit
+
+- `4835129 feat: recommend knowledge snippets on dashboard`
+
+## Fix Addendum: Knowledge Search Typecheck
+
+- Added JSDoc typedef imports and parameter/return annotations to `services/knowledgeSearch.js`; runtime behavior is unchanged.
+
+## Fix Verification
+
+- `npm test -- tests/services/knowledgeSearch.test.js`: passed, 10 tests.
+- `npm run typecheck`: passed.
+- `git diff --check`: passed.
+
+## Fix Commit
+
+- `fix: type knowledge search service`

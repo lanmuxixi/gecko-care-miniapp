@@ -1,4 +1,5 @@
 const { formatLocalDate, daysBetween } = require('./date')
+const { recommendKnowledgeSnippets } = require('./knowledgeSearch')
 
 /** @typedef {import('../types/core').DateInput} DateInput */
 /** @typedef {import('../types/core').PetProfile} PetProfile */
@@ -137,19 +138,6 @@ function buildRiskHints({ profile, rule, records, today }) {
   const weightRecords = recordsOfType(records, 'weight')
   const feedingBaseline = [latestFeeding?.recordedAt, profile.arrivalDate, profile.createdAt].find(isParseableDate)
 
-  if (feedingBaseline && daysBetween(feedingBaseline, today) >= rule.feedingIntervalDays + 2) {
-    hints.push({
-      id: `hint-feedingGap-${formatLocalDate(today)}`,
-      type: 'feedingGap',
-      level: 'watch',
-      title: '最近喂食记录有点少',
-      message: '建议结合食欲和精神状态继续观察，必要时咨询专业人士。',
-      suggestedAction: '记录下一次喂食或查看喂食节奏知识卡',
-      relatedKnowledgeCardId: 'feeding-basics',
-      generatedAt: new Date(today instanceof Date ? today.getTime() : today).toISOString()
-    })
-  }
-
   if (temperatureRecords.length >= 2 && temperatureRecords.slice(0, 2).every((record) => isTemperatureHumidityOutside(record, rule))) {
     hints.push({
       id: `hint-temperatureHumidityWatch-${formatLocalDate(today)}`,
@@ -159,6 +147,19 @@ function buildRiskHints({ profile, rule, records, today }) {
       message: '建议先检查温湿度计位置、加热设备和湿躲避，再继续记录趋势。',
       suggestedAction: '查看温湿度观察知识卡',
       relatedKnowledgeCardId: 'humidity-temperature-basics',
+      generatedAt: new Date(today instanceof Date ? today.getTime() : today).toISOString()
+    })
+  }
+
+  if (feedingBaseline && daysBetween(feedingBaseline, today) >= rule.feedingIntervalDays + 2) {
+    hints.push({
+      id: `hint-feedingGap-${formatLocalDate(today)}`,
+      type: 'feedingGap',
+      level: 'watch',
+      title: '最近喂食记录有点少',
+      message: '建议结合食欲和精神状态继续观察，必要时咨询专业人士。',
+      suggestedAction: '记录下一次喂食或查看喂食节奏知识卡',
+      relatedKnowledgeCardId: 'feeding-basics',
       generatedAt: new Date(today instanceof Date ? today.getTime() : today).toISOString()
     })
   }
@@ -198,16 +199,25 @@ function buildRecommendedKnowledgeCards(tasks, riskHints, knowledgeCards) {
 }
 
 /**
- * @param {{profile: PetProfile | null, rule: CareRule, records?: CareRecord[], knowledgeCards?: KnowledgeCard[], today?: DateInput}} input
+ * @param {{profile: PetProfile | null, rule: CareRule, records?: CareRecord[], knowledgeCards?: KnowledgeCard[], knowledgeTopics?: import('../types/core').KnowledgeTopic[], knowledgeSnippets?: import('../types/core').KnowledgeSnippet[], today?: DateInput}} input
  */
-function buildTodayDashboard({ profile, rule, records = [], knowledgeCards = [], today = new Date() }) {
+function buildTodayDashboard({
+  profile,
+  rule,
+  records = [],
+  knowledgeCards = [],
+  knowledgeTopics = [],
+  knowledgeSnippets = [],
+  today = new Date()
+}) {
   if (!profile) {
     return {
       requiresProfile: true,
       profileSummary: null,
       tasks: [],
       riskHints: [],
-      recommendedKnowledgeCards: []
+      recommendedKnowledgeCards: [],
+      recommendedKnowledgeSnippets: []
     }
   }
 
@@ -224,7 +234,16 @@ function buildTodayDashboard({ profile, rule, records = [], knowledgeCards = [],
     },
     tasks,
     riskHints,
-    recommendedKnowledgeCards: buildRecommendedKnowledgeCards(tasks, riskHints, knowledgeCards)
+    recommendedKnowledgeCards: buildRecommendedKnowledgeCards(tasks, riskHints, knowledgeCards),
+    recommendedKnowledgeSnippets: recommendKnowledgeSnippets({
+      tasks,
+      riskHints,
+      profile,
+      records,
+      today,
+      topics: knowledgeTopics,
+      snippets: knowledgeSnippets
+    })
   }
 }
 

@@ -1,4 +1,8 @@
-const { KNOWLEDGE_CARDS } = require('../../data/knowledgeCards')
+const {
+  KNOWLEDGE_CARDS,
+  KNOWLEDGE_SNIPPETS,
+  KNOWLEDGE_TOPICS
+} = require('../../data/knowledgeCards')
 const { buildTodayDashboard } = require('../../services/dashboard')
 const { createDefaultCareRule } = require('../../services/defaultRules')
 const { StorageAccessError, createWxStorageAdapter } = require('../../services/storage/localStorageAdapter')
@@ -11,6 +15,7 @@ Page({
     tasks: [],
     riskHints: [],
     recommendedKnowledgeCards: [],
+    recommendedKnowledgeSnippets: [],
     loadError: false
   },
   onShow() {
@@ -28,7 +33,15 @@ Page({
         repo.saveCareRule(rule)
       }
       const records = repo.listCareRecords(profile.id)
-      const dashboard = buildTodayDashboard({ profile, rule, records, knowledgeCards: KNOWLEDGE_CARDS, today: new Date() })
+      const dashboard = buildTodayDashboard({
+        profile,
+        rule,
+        records,
+        knowledgeCards: KNOWLEDGE_CARDS,
+        knowledgeTopics: KNOWLEDGE_TOPICS,
+        knowledgeSnippets: KNOWLEDGE_SNIPPETS,
+        today: new Date()
+      })
 
       this.setData({
         todayText: new Date().toLocaleDateString(),
@@ -36,6 +49,7 @@ Page({
         tasks: dashboard.tasks,
         riskHints: dashboard.riskHints,
         recommendedKnowledgeCards: dashboard.recommendedKnowledgeCards,
+        recommendedKnowledgeSnippets: dashboard.recommendedKnowledgeSnippets,
         loadError: false
       })
     } catch (error) {
@@ -45,6 +59,7 @@ Page({
         tasks: [],
         riskHints: [],
         recommendedKnowledgeCards: [],
+        recommendedKnowledgeSnippets: [],
         loadError: true
       })
       wx.showToast({ title: '数据读取失败，请重试', icon: 'none' })
@@ -59,6 +74,8 @@ Page({
   },
   openKnowledge(event) {
     const id = event.currentTarget.dataset.id
-    wx.navigateTo({ url: `/pages/knowledge/detail?id=${id}` })
+    const snippetId = event.currentTarget.dataset.snippetId
+    const url = snippetId ? `/pages/knowledge/detail?snippetId=${snippetId}` : `/pages/knowledge/detail?id=${id}`
+    wx.navigateTo({ url })
   }
 })

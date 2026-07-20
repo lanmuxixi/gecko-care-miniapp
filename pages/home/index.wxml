@@ -48,7 +48,16 @@
     </view>
   </view>
 
-  <view wx:if="{{recommendedKnowledgeCards.length}}" class="panel stack">
+  <view wx:if="{{recommendedKnowledgeSnippets.length}}" class="panel stack">
+    <view class="section-title">推荐小知识</view>
+    <view wx:for="{{recommendedKnowledgeSnippets}}" wx:key="id" class="knowledge-row" bindtap="openKnowledge" data-snippet-id="{{item.id}}">
+      <view class="task-title">{{item.title}}</view>
+      <view class="task-desc">{{item.shortAnswer}}</view>
+      <view class="hint-action">{{item.reason}} · {{item.topicTitle}}</view>
+    </view>
+  </view>
+
+  <view wx:elif="{{recommendedKnowledgeCards.length}}" class="panel stack">
     <view class="section-title">推荐知识卡</view>
     <view wx:for="{{recommendedKnowledgeCards}}" wx:key="id" class="knowledge-row" bindtap="openKnowledge" data-id="{{item.id}}">
       <view class="task-title">{{item.title}}</view>

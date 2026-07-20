@@ -1,0 +1,162 @@
+const {
+  KNOWLEDGE_SNIPPETS,
+  KNOWLEDGE_TOPICS
+} = require('../data/knowledgeCards')
+const { daysBetween } = require('./date')
+
+function topicMap(topics) {
+  return new Map(topics.map((topic) => [topic.id, topic]))
+}
+
+function normalizeQuery(query) {
+  return String(query || '').trim().toLowerCase()
+}
+
+function includesText(value, query) {
+  return String(value || '').toLowerCase().includes(query)
+}
+
+function uniqueById(items) {
+  const seen = new Set()
+  const result = []
+  for (const item of items) {
+    if (!item || seen.has(item.id)) continue
+    seen.add(item.id)
+    result.push(item)
+  }
+  return result
+}
+
+function withTopic(snippet, topics, reason) {
+  const topic = topicMap(topics).get(snippet.topicId)
+  return {
+    ...snippet,
+    topicTitle: topic ? topic.title : '',
+    reason
+  }
+}
+
+function listBeginnerTopics(topics = KNOWLEDGE_TOPICS) {
+  return [...topics].sort((left, right) => left.beginnerPriority - right.beginnerPriority)
+}
+
+function listSnippetsByTopicId(topicId, snippets = KNOWLEDGE_SNIPPETS) {
+  return snippets.filter((snippet) => snippet.topicId === topicId)
+}
+
+function listSnippetsByRecordType(recordType, snippets = KNOWLEDGE_SNIPPETS) {
+  return snippets.filter((snippet) => snippet.relatedRecordTypes.includes(recordType))
+}
+
+function listSnippetsByRiskHintType(riskHintType, snippets = KNOWLEDGE_SNIPPETS) {
+  return snippets.filter((snippet) => snippet.relatedRiskHintTypes.includes(riskHintType))
+}
+
+function searchKnowledge(query, options = {}) {
+  const topics = options.topics || KNOWLEDGE_TOPICS
+  const snippets = options.snippets || KNOWLEDGE_SNIPPETS
+  const normalizedQuery = normalizeQuery(query)
+
+  if (!normalizedQuery) {
+    return listBeginnerTopics(topics)
+  }
+
+  const topicsById = topicMap(topics)
+  return snippets
+    .map((snippet) => {
+      const topic = topicsById.get(snippet.topicId)
+      if (!topic) return null
+
+      const matches = []
+      let score = 0
+      if (includesText(snippet.title, normalizedQuery)) {
+        matches.push('title')
+        score += 40
+      }
+      if (includesText(snippet.question, normalizedQuery)) {
+        matches.push('question')
+        score += 40
+      }
+      if (snippet.keywords.some((keyword) => includesText(keyword, normalizedQuery))) {
+        matches.push('keywords')
+        score += 30
+      }
+      if (snippet.relatedRecordTypes.some((recordType) => includesText(recordType, normalizedQuery))) {
+        matches.push('relatedRecordTypes')
+        score += 20
+      }
+      if (includesText(topic.title, normalizedQuery) || includesText(topic.summary, normalizedQuery)) {
+        matches.push('topic')
+        score += 10
+      }
+      if (includesText(snippet.shortAnswer, normalizedQuery)) {
+        matches.push('shortAnswer')
+        score += 5
+      }
+
+      if (score === 0) return null
+      return { topic, snippet, score, matchedFields: matches }
+    })
+    .filter(Boolean)
+    .sort((left, right) => right.score - left.score || left.topic.beginnerPriority - right.topic.beginnerPriority)
+}
+
+function isWithinFirstSevenDays(profile, today) {
+  if (!profile) return false
+  const baseline = profile.arrivalDate || profile.createdAt
+  if (!baseline) return false
+  const elapsed = daysBetween(baseline, today)
+  return elapsed >= 0 && elapsed <= 6
+}
+
+function recommendKnowledgeSnippets(input = {}) {
+  const tasks = input.tasks || []
+  const riskHints = input.riskHints || []
+  const profile = input.profile || null
+  const records = input.records || []
+  const today = input.today || new Date()
+  const topics = input.topics || KNOWLEDGE_TOPICS
+  const snippets = input.snippets || KNOWLEDGE_SNIPPETS
+  const limit = Number.isFinite(Number(input.limit)) ? Number(input.limit) : 3
+  const recommendations = []
+
+  for (const hint of riskHints) {
+    for (const snippet of listSnippetsByRiskHintType(hint.type, snippets)) {
+      recommendations.push(withTopic(snippet, topics, '需要留意'))
+    }
+  }
+
+  for (const task of tasks) {
+    const taskType = task.relatedRecordType || task.type
+    for (const snippet of snippets.filter((candidate) => candidate.relatedTaskTypes.includes(taskType))) {
+      recommendations.push(withTopic(snippet, topics, '今日任务'))
+    }
+  }
+
+  if (isWithinFirstSevenDays(profile, today)) {
+    for (const snippet of listSnippetsByTopicId('arrival-adjustment', snippets)) {
+      recommendations.push(withTopic(snippet, topics, '到家适应期'))
+    }
+    for (const snippet of listSnippetsByTopicId('environment-setup', snippets)) {
+      recommendations.push(withTopic(snippet, topics, '到家适应期'))
+    }
+  }
+
+  const latestRecord = [...records].sort((left, right) => new Date(right.recordedAt).getTime() - new Date(left.recordedAt).getTime())[0]
+  if (latestRecord) {
+    for (const snippet of listSnippetsByRecordType(latestRecord.type, snippets)) {
+      recommendations.push(withTopic(snippet, topics, '最近记录'))
+    }
+  }
+
+  return uniqueById(recommendations).slice(0, limit)
+}
+
+module.exports = {
+  listBeginnerTopics,
+  listSnippetsByRecordType,
+  listSnippetsByRiskHintType,
+  listSnippetsByTopicId,
+  recommendKnowledgeSnippets,
+  searchKnowledge
+}

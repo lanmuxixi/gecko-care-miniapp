@@ -40,3 +40,14 @@ Implemented and committed Task 3.
 ## Fix Commit
 
 - `fix: type knowledge search service`
+
+## Reviewer Fix Addendum: Loosen Knowledge Search Input Types
+
+- Updated `services/knowledgeSearch.js` JSDoc inputs to use minimal structural types with optional task, risk-hint, profile, and record fields; runtime behavior is unchanged.
+
+## Reviewer Fix Verification
+
+- `npm test -- tests/services/knowledgeSearch.test.js`: passed, 10 tests.
+  - Output: `10 passed, 0 failed`
+- `npm run typecheck`: passed, exit code 0.
+- `git diff --check`: passed, exit code 0.

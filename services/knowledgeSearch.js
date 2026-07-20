@@ -4,18 +4,18 @@ const {
 } = require('../data/knowledgeCards')
 const { daysBetween } = require('./date')
 
-/** @typedef {import('../types/core').CareRecord} CareRecord */
 /** @typedef {import('../types/core').DateInput} DateInput */
 /** @typedef {import('../types/core').KnowledgeSnippet} KnowledgeSnippet */
 /** @typedef {import('../types/core').KnowledgeTopic} KnowledgeTopic */
-/** @typedef {import('../types/core').PetProfile} PetProfile */
 /** @typedef {import('../types/core').RecommendedKnowledgeSnippet} RecommendedKnowledgeSnippet */
 /** @typedef {import('../types/core').RecordType} RecordType */
 
-/** @typedef {{type: string, relatedRecordType?: string}} KnowledgeTask */
-/** @typedef {{type: string}} KnowledgeRiskHint */
+/** @typedef {{type?: string, relatedRecordType?: string}} KnowledgeTask */
+/** @typedef {{type?: string}} KnowledgeRiskHint */
+/** @typedef {{arrivalDate?: DateInput, createdAt?: DateInput}} KnowledgeProfile */
+/** @typedef {{type?: RecordType, recordedAt?: DateInput}} KnowledgeRecord */
 /** @typedef {{topics?: KnowledgeTopic[], snippets?: KnowledgeSnippet[]}} SearchOptions */
-/** @typedef {{tasks?: KnowledgeTask[], riskHints?: KnowledgeRiskHint[], profile?: PetProfile | null, records?: CareRecord[], today?: DateInput, topics?: KnowledgeTopic[], snippets?: KnowledgeSnippet[], limit?: number}} RecommendationInput */
+/** @typedef {{tasks?: KnowledgeTask[], riskHints?: KnowledgeRiskHint[], profile?: KnowledgeProfile | null, records?: KnowledgeRecord[], today?: DateInput, topics?: KnowledgeTopic[], snippets?: KnowledgeSnippet[], limit?: number}} RecommendationInput */
 
 /** @param {KnowledgeTopic[]} topics */
 function topicMap(topics) {
@@ -124,7 +124,7 @@ function searchKnowledge(query, options = {}) {
     .sort((left, right) => right.score - left.score || left.topic.beginnerPriority - right.topic.beginnerPriority)
 }
 
-/** @param {PetProfile | null} profile @param {DateInput} today @returns {boolean} */
+/** @param {KnowledgeProfile | null} profile @param {DateInput} today @returns {boolean} */
 function isWithinFirstSevenDays(profile, today) {
   if (!profile) return false
   const baseline = profile.arrivalDate || profile.createdAt
@@ -146,14 +146,14 @@ function recommendKnowledgeSnippets(input = {}) {
   const recommendations = []
 
   for (const hint of riskHints) {
-    for (const snippet of listSnippetsByRiskHintType(hint.type, snippets)) {
+    for (const snippet of listSnippetsByRiskHintType(/** @type {string} */ (hint.type), snippets)) {
       recommendations.push(withTopic(snippet, topics, '需要留意'))
     }
   }
 
   for (const task of tasks) {
     const taskType = task.relatedRecordType || task.type
-    for (const snippet of snippets.filter((candidate) => candidate.relatedTaskTypes.includes(taskType))) {
+    for (const snippet of snippets.filter((candidate) => candidate.relatedTaskTypes.includes(/** @type {string} */ (taskType)))) {
       recommendations.push(withTopic(snippet, topics, '今日任务'))
     }
   }
@@ -167,9 +167,9 @@ function recommendKnowledgeSnippets(input = {}) {
     }
   }
 
-  const latestRecord = [...records].sort((left, right) => new Date(right.recordedAt).getTime() - new Date(left.recordedAt).getTime())[0]
+  const latestRecord = [...records].sort((left, right) => new Date(/** @type {DateInput} */ (right.recordedAt)).getTime() - new Date(/** @type {DateInput} */ (left.recordedAt)).getTime())[0]
   if (latestRecord) {
-    for (const snippet of listSnippetsByRecordType(latestRecord.type, snippets)) {
+    for (const snippet of listSnippetsByRecordType(/** @type {RecordType} */ (latestRecord.type), snippets)) {
       recommendations.push(withTopic(snippet, topics, '最近记录'))
     }
   }

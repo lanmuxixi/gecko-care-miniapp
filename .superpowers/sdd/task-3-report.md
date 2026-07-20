@@ -77,3 +77,16 @@ Implemented and committed Task 3.
 - `npm test -- tests/services/dashboard.test.js tests/services/knowledgeSearch.test.js`: passed, `23 passed, 0 failed`.
 - `npm run typecheck`: passed, exit code 0.
 - `git diff --check`: passed, exit code 0.
+
+## Reviewer Fix Addendum: Knowledge Detail Snippet Routing
+
+- Updated `pages/knowledge/detail.js` to resolve `query.snippetId` from structured knowledge data, adapt the snippet into the existing card render shape, and resolve references from `sourceIds`.
+- Preserved the legacy `query.id` knowledge-card route unchanged.
+- Added focused routing coverage in `tests/pages/knowledge-detail-routing.test.js`.
+
+## Reviewer Fix Verification
+
+- `npm test -- tests/pages/knowledge-detail-routing.test.js`: passed, output: `1 passed, 0 failed`.
+- `npm test -- tests/services/dashboard.test.js tests/services/knowledgeSearch.test.js`: passed, output: `23 passed, 0 failed`.
+- `npm run typecheck`: passed, exit code 0.
+- `git diff --check`: passed, exit code 0.

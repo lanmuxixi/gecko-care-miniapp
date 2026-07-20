@@ -51,3 +51,17 @@ Implemented and committed Task 3.
   - Output: `10 passed, 0 failed`
 - `npm run typecheck`: passed, exit code 0.
 - `git diff --check`: passed, exit code 0.
+
+## Reviewer Fix Addendum: Loosen Knowledge Record Type
+
+- Updated `services/knowledgeSearch.js` `KnowledgeRecord` JSDoc so `type?: string`, matching the documented partial record input and string-based service filtering; runtime behavior is unchanged.
+
+## Reviewer Fix Verification
+
+- `npm test -- tests/services/knowledgeSearch.test.js`: passed, 10 tests (`10 passed, 0 failed`).
+- `npm run typecheck`: passed, exit code 0.
+- `git diff --check`: passed, exit code 0.
+
+## Reviewer Fix Commit
+
+- `fix: loosen knowledge search record type`

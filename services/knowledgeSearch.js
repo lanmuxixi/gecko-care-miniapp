@@ -13,7 +13,7 @@ const { daysBetween } = require('./date')
 /** @typedef {{type?: string, relatedRecordType?: string}} KnowledgeTask */
 /** @typedef {{type?: string}} KnowledgeRiskHint */
 /** @typedef {{arrivalDate?: DateInput, createdAt?: DateInput}} KnowledgeProfile */
-/** @typedef {{type?: RecordType, recordedAt?: DateInput}} KnowledgeRecord */
+/** @typedef {{type?: string, recordedAt?: DateInput}} KnowledgeRecord */
 /** @typedef {{topics?: KnowledgeTopic[], snippets?: KnowledgeSnippet[]}} SearchOptions */
 /** @typedef {{tasks?: KnowledgeTask[], riskHints?: KnowledgeRiskHint[], profile?: KnowledgeProfile | null, records?: KnowledgeRecord[], today?: DateInput, topics?: KnowledgeTopic[], snippets?: KnowledgeSnippet[], limit?: number}} RecommendationInput */
 

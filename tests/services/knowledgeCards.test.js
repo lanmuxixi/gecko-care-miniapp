@@ -46,9 +46,11 @@ module.exports = [
       assert.ok(snippet.title, `${snippet.id} should have title`)
       assert.ok(snippet.question, `${snippet.id} should have question`)
       assert.ok(snippet.shortAnswer, `${snippet.id} should have short answer`)
+      assert.ok(snippet.why, `${snippet.id} should have why`)
       assert.ok(snippet.howTo, `${snippet.id} should have howTo`)
       assert.ok(snippet.watchFor, `${snippet.id} should have watchFor`)
       assert.ok(snippet.seekHelpWhen, `${snippet.id} should have seekHelpWhen`)
+      assert.equal(snippet.notMedicalAdvice, true, `${snippet.id} should not provide medical advice`)
       assert.ok(snippet.sourceIds.length > 0, `${snippet.id} should have sources`)
       assert.ok(snippet.prohibitedClaims.includes('确诊'), `${snippet.id} should prohibit diagnosis claims`)
       assert.ok(snippet.prohibitedClaims.includes('治疗方案'), `${snippet.id} should prohibit treatment claims`)
@@ -57,6 +59,17 @@ module.exports = [
         assert.ok(KNOWLEDGE_SOURCES[sourceId], `${snippet.id} should reference existing source ${sourceId}`)
       }
     }
+    for (const source of Object.values(KNOWLEDGE_SOURCES)) {
+      assert.ok(source.publisher, `${source.id} should have publisher metadata`)
+      assert.ok(source.accessedAt, `${source.id} should have accessed date metadata`)
+    }
+  }),
+  test('humidity-temperature delivers multiple declared snippets', () => {
+    const topic = getKnowledgeTopicById('humidity-temperature')
+    assert.deepEqual(topic.snippetIds, [
+      'temperature-gradient-recording',
+      'temperature-humidity-continuous-deviation'
+    ])
   }),
   test('legacy knowledge cards remain available', () => {
     const categories = KNOWLEDGE_CARDS.map((card) => card.category).sort()

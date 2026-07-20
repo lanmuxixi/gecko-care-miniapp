@@ -20,7 +20,22 @@ module.exports = [
   }),
   test('listSnippetsByTopicId returns snippets in topic order', () => {
     const snippets = listSnippetsByTopicId('humidity-temperature')
-    assert.deepEqual(snippets.map((snippet) => snippet.id), ['temperature-gradient-recording'])
+    assert.deepEqual(snippets.map((snippet) => snippet.id), [
+      'temperature-gradient-recording',
+      'temperature-humidity-continuous-deviation'
+    ])
+  }),
+  test('listSnippetsByTopicId follows declared topic snippet order', () => {
+    const customTopics = [{ id: 'custom-topic', snippetIds: ['second', 'first'] }]
+    const customSnippets = [
+      { id: 'first', topicId: 'custom-topic' },
+      { id: 'undeclared', topicId: 'custom-topic' },
+      { id: 'second', topicId: 'custom-topic' }
+    ]
+
+    const snippets = listSnippetsByTopicId('custom-topic', customSnippets, customTopics)
+
+    assert.deepEqual(snippets.map((snippet) => snippet.id), ['second', 'first'])
   }),
   test('listSnippetsByRecordType returns related snippets', () => {
     const snippets = listSnippetsByRecordType('weight')
@@ -116,7 +131,7 @@ module.exports = [
       prohibitedClaims: ['确诊', '治疗方案', '用药建议']
     }]
     assert.equal(listBeginnerTopics(customTopics)[0].id, 'custom-topic')
-    assert.equal(listSnippetsByTopicId('custom-topic', customSnippets)[0].id, 'custom-snippet')
+    assert.equal(listSnippetsByTopicId('custom-topic', customSnippets, customTopics)[0].id, 'custom-snippet')
     assert.equal(searchKnowledge('自定义', { topics: customTopics, snippets: customSnippets })[0].snippet.id, 'custom-snippet')
   })
 ]

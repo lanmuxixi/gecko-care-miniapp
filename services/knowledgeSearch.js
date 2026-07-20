@@ -59,9 +59,19 @@ function listBeginnerTopics(topics = KNOWLEDGE_TOPICS) {
   return [...topics].sort((left, right) => left.beginnerPriority - right.beginnerPriority)
 }
 
-/** @param {string} topicId @param {KnowledgeSnippet[]} snippets @returns {KnowledgeSnippet[]} */
-function listSnippetsByTopicId(topicId, snippets = KNOWLEDGE_SNIPPETS) {
-  return snippets.filter((snippet) => snippet.topicId === topicId)
+/** @param {string} topicId @param {KnowledgeSnippet[]} snippets @param {KnowledgeTopic[]} topics @returns {KnowledgeSnippet[]} */
+function listSnippetsByTopicId(topicId, snippets = KNOWLEDGE_SNIPPETS, topics = KNOWLEDGE_TOPICS) {
+  const topic = topicMap(topics).get(topicId)
+  if (!topic) return []
+
+  const snippetsById = new Map(snippets.map((snippet) => [snippet.id, snippet]))
+  /** @type {KnowledgeSnippet[]} */
+  const topicSnippets = []
+  for (const snippetId of topic.snippetIds) {
+    const snippet = snippetsById.get(snippetId)
+    if (snippet) topicSnippets.push(snippet)
+  }
+  return topicSnippets
 }
 
 /** @param {RecordType} recordType @param {KnowledgeSnippet[]} snippets @returns {KnowledgeSnippet[]} */

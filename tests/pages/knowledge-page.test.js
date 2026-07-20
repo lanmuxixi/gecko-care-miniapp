@@ -49,6 +49,13 @@ module.exports = [
     assert.ok(page.data.hasSearchResults)
     assert.equal(page.data.searchResults[0].snippet.id, 'temperature-gradient-recording')
   }),
+  test('knowledge index treats whitespace-only search as empty', () => {
+    const page = loadPage('../../pages/knowledge/index.js')
+    page.onSearchInput({ detail: { value: '   ' } })
+    assert.equal(page.data.searchQuery, '')
+    assert.equal(page.data.hasSearchResults, false)
+    assert.deepEqual(page.data.searchResults, [])
+  }),
   test('knowledge index opens topic detail', () => {
     const page = loadPage('../../pages/knowledge/index.js')
     page.openTopic({ currentTarget: { dataset: { topicId: 'arrival-adjustment' } } })

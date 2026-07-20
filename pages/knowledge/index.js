@@ -37,7 +37,7 @@ Page({
     })
   },
   onSearchInput(event) {
-    const searchQuery = event.detail.value || ''
+    const searchQuery = String(event.detail.value || '').trim()
     const results = searchKnowledge(searchQuery)
     const searchResults = Array.isArray(results) && results[0] && results[0].snippet ? results : []
     this.setData({

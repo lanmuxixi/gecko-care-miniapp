@@ -1,22 +1,24 @@
-<view class="page knowledge-detail-page stack" wx:if="{{card}}">
+<view class="page knowledge-detail-page stack" wx:if="{{topic}}">
   <view class="panel stack">
-    <view class="detail-title">{{card.title}}</view>
-    <view class="summary">{{card.summary}}</view>
+    <view class="detail-title">{{topic.title}}</view>
+    <view class="summary">{{topic.summary}}</view>
   </view>
 
-  <view class="panel stack">
-    <view class="section-title small">为什么</view>
-    <view class="body">{{card.why}}</view>
-  </view>
+  <view wx:for="{{snippets}}" wx:key="id" class="panel stack snippet-detail {{selectedSnippetId === item.id ? 'selected' : ''}}">
+    <view class="section-title small">{{item.title}}</view>
+    <view class="question">{{item.question}}</view>
+    <view class="body strong">{{item.shortAnswer}}</view>
 
-  <view class="panel stack">
-    <view class="section-title small">怎么做</view>
-    <view class="body">{{card.howTo}}</view>
-  </view>
+    <view class="section-title tiny">为什么</view>
+    <view class="body">{{item.why}}</view>
 
-  <view class="panel stack">
-    <view class="section-title small">什么时候需要重视</view>
-    <view class="body">{{card.whenToWatch}}</view>
+    <view class="section-title tiny">怎么做</view>
+    <view class="body">{{item.howTo}}</view>
+
+    <view class="section-title tiny">需要留意</view>
+    <view class="body">{{item.watchFor}}</view>
+
+    <view wx:if="{{item.notMedicalAdvice}}" class="safety-note">{{item.seekHelpWhen}}</view>
   </view>
 
   <view class="panel stack">

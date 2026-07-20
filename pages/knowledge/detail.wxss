@@ -22,3 +22,31 @@
   font-size: 24rpx;
   word-break: break-all;
 }
+
+.snippet-detail.selected {
+  border-color: #1F7A5A;
+}
+
+.question {
+  color: #6F776F;
+  font-size: 14px;
+}
+
+.strong {
+  font-weight: 700;
+  color: #20342C;
+}
+
+.tiny {
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.safety-note {
+  padding: 10px;
+  border-radius: 8px;
+  background: #F6F4EF;
+  color: #6F776F;
+  font-size: 13px;
+  line-height: 1.5;
+}

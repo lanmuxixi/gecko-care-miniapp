@@ -1,35 +1,39 @@
 const {
+  KNOWLEDGE_CARD_TOPIC_MAP,
   KNOWLEDGE_SOURCES,
-  getKnowledgeCardById,
-  getKnowledgeSnippetById
+  getKnowledgeSnippetById,
+  getKnowledgeTopicById
 } = require('../../data/knowledgeCards')
+const { listSnippetsByTopicId } = require('../../services/knowledgeSearch')
+
+function uniqueSources(sourceIds) {
+  return [...new Set(sourceIds)].map((id) => KNOWLEDGE_SOURCES[id]).filter(Boolean)
+}
 
 Page({
   data: {
-    card: null,
+    topic: null,
+    snippets: [],
+    selectedSnippetId: '',
     references: []
   },
   onLoad(query) {
-    const snippet = query.snippetId && getKnowledgeSnippetById(query.snippetId)
-    const card = snippet
-      ? {
-          id: snippet.id,
-          title: snippet.title,
-          summary: snippet.shortAnswer,
-          why: snippet.why,
-          howTo: snippet.howTo,
-          whenToWatch: snippet.watchFor
-        }
-      : getKnowledgeCardById(query.id)
-    const referenceIds = snippet ? snippet.sourceIds : card && card.references
-    if (!card) {
-      wx.showToast({ title: '知识卡不存在', icon: 'none' })
+    const snippet = query.snippetId ? getKnowledgeSnippetById(query.snippetId) : null
+    const topicId = query.topicId || (snippet ? snippet.topicId : '') || KNOWLEDGE_CARD_TOPIC_MAP[query.id]
+    const topic = getKnowledgeTopicById(topicId)
+    if (!topic) {
+      wx.showToast({ title: '知识内容不存在', icon: 'none' })
       wx.navigateBack()
       return
     }
+
+    const snippets = listSnippetsByTopicId(topic.id)
+    const sourceIds = [...topic.sourceIds, ...snippets.flatMap((item) => item.sourceIds)]
     this.setData({
-      card,
-      references: referenceIds.map((id) => KNOWLEDGE_SOURCES[id]).filter(Boolean)
+      topic,
+      snippets,
+      selectedSnippetId: snippet ? snippet.id : '',
+      references: uniqueSources(sourceIds)
     })
   }
 })

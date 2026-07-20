@@ -79,6 +79,52 @@ export interface KnowledgeSource {
   id: string
   title: string
   url: string
+  publisher?: string
+  accessedAt?: string
+  notes?: string
+}
+
+export interface KnowledgeTopic {
+  id: string
+  title: string
+  category: string
+  summary: string
+  beginnerPriority: number
+  relatedRecordTypes: RecordType[]
+  relatedRuleTypes: string[]
+  snippetIds: string[]
+  sourceIds: string[]
+}
+
+export interface KnowledgeSnippet {
+  id: string
+  topicId: string
+  title: string
+  question: string
+  shortAnswer: string
+  why: string
+  howTo: string
+  watchFor: string
+  seekHelpWhen: string
+  notMedicalAdvice: boolean
+  keywords: string[]
+  relatedRecordTypes: RecordType[]
+  relatedTaskTypes: string[]
+  relatedRiskHintTypes: string[]
+  sourceIds: string[]
+  prohibitedClaims: string[]
+}
+
+export interface RecommendedKnowledgeSnippet extends KnowledgeSnippet {
+  topicTitle: string
+  reason: string
+}
+
+export interface KnowledgeSearchResult {
+  topic: KnowledgeTopic
+  snippet: KnowledgeSnippet
+  score: number
+  matchedFields: string[]
 }
 
 export interface StorageAdapter {

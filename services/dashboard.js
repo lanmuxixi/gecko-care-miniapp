@@ -1,4 +1,5 @@
 const { formatLocalDate, daysBetween } = require('./date')
+const { recommendKnowledgeSnippets } = require('./knowledgeSearch')
 
 /** @typedef {import('../types/core').DateInput} DateInput */
 /** @typedef {import('../types/core').PetProfile} PetProfile */
@@ -198,16 +199,25 @@ function buildRecommendedKnowledgeCards(tasks, riskHints, knowledgeCards) {
 }
 
 /**
- * @param {{profile: PetProfile | null, rule: CareRule, records?: CareRecord[], knowledgeCards?: KnowledgeCard[], today?: DateInput}} input
+ * @param {{profile: PetProfile | null, rule: CareRule, records?: CareRecord[], knowledgeCards?: KnowledgeCard[], knowledgeTopics?: import('../types/core').KnowledgeTopic[], knowledgeSnippets?: import('../types/core').KnowledgeSnippet[], today?: DateInput}} input
  */
-function buildTodayDashboard({ profile, rule, records = [], knowledgeCards = [], today = new Date() }) {
+function buildTodayDashboard({
+  profile,
+  rule,
+  records = [],
+  knowledgeCards = [],
+  knowledgeTopics = [],
+  knowledgeSnippets = [],
+  today = new Date()
+}) {
   if (!profile) {
     return {
       requiresProfile: true,
       profileSummary: null,
       tasks: [],
       riskHints: [],
-      recommendedKnowledgeCards: []
+      recommendedKnowledgeCards: [],
+      recommendedKnowledgeSnippets: []
     }
   }
 
@@ -224,7 +234,16 @@ function buildTodayDashboard({ profile, rule, records = [], knowledgeCards = [],
     },
     tasks,
     riskHints,
-    recommendedKnowledgeCards: buildRecommendedKnowledgeCards(tasks, riskHints, knowledgeCards)
+    recommendedKnowledgeCards: buildRecommendedKnowledgeCards(tasks, riskHints, knowledgeCards),
+    recommendedKnowledgeSnippets: recommendKnowledgeSnippets({
+      tasks,
+      riskHints,
+      profile,
+      records,
+      today,
+      topics: knowledgeTopics,
+      snippets: knowledgeSnippets
+    })
   }
 }
 

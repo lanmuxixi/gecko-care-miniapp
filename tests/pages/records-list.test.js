@@ -40,6 +40,19 @@ module.exports = [
 
     assert.equal(page.data.records[0].description, '温区 0C · 冷区 0C · 湿度 0%')
   }),
+  test('records list exposes compact local date text for display', () => {
+    global.wx = createWxMemory()
+    global.wx.setStorageSync('gecko.petProfile', { id: 'pet_1', name: '阿豹' })
+    global.wx.setStorageSync('gecko.careRecords', [{
+      id: 'record_1', petId: 'pet_1', type: 'feeding', recordedAt: '2026-07-17T08:09:00+08:00',
+      payload: { foodType: '蟋蟀' }, source: 'manual'
+    }])
+    const page = loadPage('../../pages/records/index.js')
+
+    page.onShow()
+
+    assert.equal(page.data.records[0].displayRecordedAt, '07-17 08:09')
+  }),
   test('records list summarizes feeding, shedding, and health observation details', () => {
     global.wx = createWxMemory()
     global.wx.setStorageSync('gecko.petProfile', { id: 'pet_1', name: '阿豹' })

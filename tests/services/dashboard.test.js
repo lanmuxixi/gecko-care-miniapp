@@ -1,6 +1,10 @@
 const { assert, test } = require('../assert')
 const { buildTodayDashboard } = require('../../services/dashboard')
-const { KNOWLEDGE_CARDS } = require('../../data/knowledgeCards')
+const {
+  KNOWLEDGE_CARDS,
+  KNOWLEDGE_SNIPPETS,
+  KNOWLEDGE_TOPICS
+} = require('../../data/knowledgeCards')
 const { createDefaultCareRule } = require('../../services/defaultRules')
 
 const profile = {
@@ -172,5 +176,45 @@ module.exports = [
     })
 
     assert.equal(dashboard.riskHints.some((hint) => hint.type === 'weightDropWatch'), true)
+  }),
+  test('dashboard preserves risk hint order while prioritizing temperature snippets', () => {
+    const profile = {
+      id: 'pet-1',
+      name: '阿豹',
+      species: 'leopardGecko',
+      lifeStage: 'adult',
+      createdAt: '2026-07-01T00:00:00.000Z'
+    }
+    const rule = createDefaultCareRule({ petId: profile.id, lifeStage: 'adult', now: new Date('2026-07-01T00:00:00.000Z') })
+    const records = [
+      {
+        id: 'record-1',
+        petId: 'pet-1',
+        type: 'temperatureHumidity',
+        recordedAt: '2026-07-19T08:00:00.000Z',
+        source: 'user',
+        payload: { warmZoneC: 20, coolZoneC: 18, humidityPercent: 55 }
+      },
+      {
+        id: 'record-2',
+        petId: 'pet-1',
+        type: 'temperatureHumidity',
+        recordedAt: '2026-07-18T08:00:00.000Z',
+        source: 'user',
+        payload: { warmZoneC: 20, coolZoneC: 18, humidityPercent: 55 }
+      }
+    ]
+    const dashboard = buildTodayDashboard({
+      profile,
+      rule,
+      records,
+      knowledgeCards: KNOWLEDGE_CARDS,
+      knowledgeTopics: KNOWLEDGE_TOPICS,
+      knowledgeSnippets: KNOWLEDGE_SNIPPETS,
+      today: new Date('2026-07-20T08:00:00.000Z')
+    })
+    assert.deepEqual(dashboard.riskHints.map((hint) => hint.type), ['feedingGap', 'temperatureHumidityWatch'])
+    assert.equal(dashboard.recommendedKnowledgeSnippets[0].id, 'temperature-gradient-recording')
+    assert.equal(dashboard.recommendedKnowledgeSnippets[0].reason, '需要留意')
   })
 ]

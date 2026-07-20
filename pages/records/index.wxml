@@ -33,7 +33,7 @@
         <view class="record-desc">{{item.description}}</view>
         <view class="record-note" wx:if="{{item.note}}">{{item.note}}</view>
       </view>
-      <text class="record-date">{{item.recordedAt}}</text>
+      <text class="record-date">{{item.displayRecordedAt}}</text>
     </view>
   </view>
 </view>

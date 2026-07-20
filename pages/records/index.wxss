@@ -27,6 +27,11 @@
   font-weight: 700;
 }
 
+.record-main {
+  flex: 1;
+  min-width: 0;
+}
+
 .record-desc,
 .record-note,
 .record-date,
@@ -37,8 +42,9 @@
 }
 
 .record-date {
-  max-width: 220rpx;
+  flex: 0 0 auto;
   text-align: right;
+  white-space: nowrap;
 }
 
 .small {

@@ -133,6 +133,11 @@ function isWithinFirstSevenDays(profile, today) {
   return elapsed >= 0 && elapsed <= 6
 }
 
+/** @param {KnowledgeRiskHint} hint */
+function riskHintRecommendationPriority(hint) {
+  return hint.type === 'temperatureHumidityWatch' ? 0 : 1
+}
+
 /** @param {RecommendationInput} input @returns {RecommendedKnowledgeSnippet[]} */
 function recommendKnowledgeSnippets(input = {}) {
   const tasks = input.tasks || []
@@ -145,7 +150,7 @@ function recommendKnowledgeSnippets(input = {}) {
   const limit = Number.isFinite(Number(input.limit)) ? Number(input.limit) : 3
   const recommendations = []
 
-  for (const hint of riskHints) {
+  for (const hint of [...riskHints].sort((left, right) => riskHintRecommendationPriority(left) - riskHintRecommendationPriority(right))) {
     for (const snippet of listSnippetsByRiskHintType(/** @type {string} */ (hint.type), snippets)) {
       recommendations.push(withTopic(snippet, topics, '需要留意'))
     }

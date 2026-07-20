@@ -138,19 +138,6 @@ function buildRiskHints({ profile, rule, records, today }) {
   const weightRecords = recordsOfType(records, 'weight')
   const feedingBaseline = [latestFeeding?.recordedAt, profile.arrivalDate, profile.createdAt].find(isParseableDate)
 
-  if (temperatureRecords.length >= 2 && temperatureRecords.slice(0, 2).every((record) => isTemperatureHumidityOutside(record, rule))) {
-    hints.push({
-      id: `hint-temperatureHumidityWatch-${formatLocalDate(today)}`,
-      type: 'temperatureHumidityWatch',
-      level: 'watch',
-      title: '温湿度连续偏离建议范围',
-      message: '建议先检查温湿度计位置、加热设备和湿躲避，再继续记录趋势。',
-      suggestedAction: '查看温湿度观察知识卡',
-      relatedKnowledgeCardId: 'humidity-temperature-basics',
-      generatedAt: new Date(today instanceof Date ? today.getTime() : today).toISOString()
-    })
-  }
-
   if (feedingBaseline && daysBetween(feedingBaseline, today) >= rule.feedingIntervalDays + 2) {
     hints.push({
       id: `hint-feedingGap-${formatLocalDate(today)}`,
@@ -160,6 +147,19 @@ function buildRiskHints({ profile, rule, records, today }) {
       message: '建议结合食欲和精神状态继续观察，必要时咨询专业人士。',
       suggestedAction: '记录下一次喂食或查看喂食节奏知识卡',
       relatedKnowledgeCardId: 'feeding-basics',
+      generatedAt: new Date(today instanceof Date ? today.getTime() : today).toISOString()
+    })
+  }
+
+  if (temperatureRecords.length >= 2 && temperatureRecords.slice(0, 2).every((record) => isTemperatureHumidityOutside(record, rule))) {
+    hints.push({
+      id: `hint-temperatureHumidityWatch-${formatLocalDate(today)}`,
+      type: 'temperatureHumidityWatch',
+      level: 'watch',
+      title: '温湿度连续偏离建议范围',
+      message: '建议先检查温湿度计位置、加热设备和湿躲避，再继续记录趋势。',
+      suggestedAction: '查看温湿度观察知识卡',
+      relatedKnowledgeCardId: 'humidity-temperature-basics',
       generatedAt: new Date(today instanceof Date ? today.getTime() : today).toISOString()
     })
   }

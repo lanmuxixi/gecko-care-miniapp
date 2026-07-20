@@ -43,10 +43,13 @@ module.exports = [
     assert.equal(results[0].id, 'arrival-adjustment')
     assert.equal(results[1].id, 'food-refusal-watch')
   }),
-  test('recommendKnowledgeSnippets prioritizes risk hints', () => {
+  test('recommendKnowledgeSnippets prioritizes temperature risk snippets over feeding-gap snippets', () => {
     const recommendations = recommendKnowledgeSnippets({
       tasks: [{ type: 'feeding', relatedRecordType: 'feeding', relatedKnowledgeCardId: 'feeding-basics' }],
-      riskHints: [{ type: 'temperatureHumidityWatch', relatedKnowledgeCardId: 'humidity-temperature-basics' }],
+      riskHints: [
+        { type: 'feedingGap', relatedKnowledgeCardId: 'feeding-basics' },
+        { type: 'temperatureHumidityWatch', relatedKnowledgeCardId: 'humidity-temperature-basics' }
+      ],
       profile: { createdAt: '2026-07-19T00:00:00.000Z' },
       records: [],
       today: new Date('2026-07-20T08:00:00.000Z'),

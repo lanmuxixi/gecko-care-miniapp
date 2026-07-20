@@ -65,3 +65,15 @@ Implemented and committed Task 3.
 ## Reviewer Fix Commit
 
 - `fix: loosen knowledge search record type`
+
+## Reviewer Fix Addendum: Preserve Dashboard Risk Hint Order
+
+- Restored the established dashboard risk hint order: `feedingGap`, then `temperatureHumidityWatch`, then `weightDropWatch`.
+- Moved temperature/humidity snippet priority into `recommendKnowledgeSnippets`; it sorts a copy of risk hints so caller-visible ordering remains unchanged.
+- Added regression coverage for both the dashboard contract and pure recommendation priority.
+
+## Reviewer Fix Verification
+
+- `npm test -- tests/services/dashboard.test.js tests/services/knowledgeSearch.test.js`: passed, `23 passed, 0 failed`.
+- `npm run typecheck`: passed, exit code 0.
+- `git diff --check`: passed, exit code 0.

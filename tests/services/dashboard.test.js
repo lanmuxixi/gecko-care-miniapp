@@ -177,7 +177,7 @@ module.exports = [
 
     assert.equal(dashboard.riskHints.some((hint) => hint.type === 'weightDropWatch'), true)
   }),
-  test('dashboard recommends knowledge snippets for risk hints before task snippets', () => {
+  test('dashboard preserves risk hint order while prioritizing temperature snippets', () => {
     const profile = {
       id: 'pet-1',
       name: '阿豹',
@@ -213,6 +213,7 @@ module.exports = [
       knowledgeSnippets: KNOWLEDGE_SNIPPETS,
       today: new Date('2026-07-20T08:00:00.000Z')
     })
+    assert.deepEqual(dashboard.riskHints.map((hint) => hint.type), ['feedingGap', 'temperatureHumidityWatch'])
     assert.equal(dashboard.recommendedKnowledgeSnippets[0].id, 'temperature-gradient-recording')
     assert.equal(dashboard.recommendedKnowledgeSnippets[0].reason, '需要留意')
   })

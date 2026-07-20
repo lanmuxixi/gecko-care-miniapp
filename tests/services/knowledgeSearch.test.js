@@ -9,7 +9,8 @@ const {
   listSnippetsByRiskHintType,
   listSnippetsByTopicId,
   recommendKnowledgeSnippets,
-  searchKnowledge
+  searchKnowledge,
+  getKnowledgeSearchState
 } = require('../../services/knowledgeSearch')
 
 module.exports = [
@@ -58,6 +59,13 @@ module.exports = [
     assert.equal(results[0].id, 'arrival-adjustment')
     assert.equal(results[1].id, 'food-refusal-watch')
   }),
+  test('getKnowledgeSearchState normalizes whitespace-only queries into an empty search state', () => {
+    assert.deepEqual(getKnowledgeSearchState('   '), {
+      searchQuery: '',
+      searchResults: [],
+      hasSearchResults: false
+    })
+  }),
   test('recommendKnowledgeSnippets prioritizes temperature risk snippets over feeding-gap snippets', () => {
     const recommendations = recommendKnowledgeSnippets({
       tasks: [{ type: 'feeding', relatedRecordType: 'feeding', relatedKnowledgeCardId: 'feeding-basics' }],
@@ -84,6 +92,31 @@ module.exports = [
     })
     assert.equal(recommendations[0].id, 'arrival-first-week-calm')
     assert.equal(recommendations[0].topicTitle, '到家适应')
+  }),
+  test('recommendKnowledgeSnippets uses injected topic snippet order for first-week recommendations', () => {
+    const topics = [
+      { id: 'arrival-adjustment', title: '自定义到家适应', snippetIds: ['arrival-second', 'arrival-first'] },
+      { id: 'environment-setup', title: '自定义环境布置', snippetIds: ['environment-first'] }
+    ]
+    const snippets = [
+      { id: 'arrival-first', topicId: 'arrival-adjustment', relatedRecordTypes: [], relatedTaskTypes: [], relatedRiskHintTypes: [] },
+      { id: 'arrival-second', topicId: 'arrival-adjustment', relatedRecordTypes: [], relatedTaskTypes: [], relatedRiskHintTypes: [] },
+      { id: 'environment-first', topicId: 'environment-setup', relatedRecordTypes: [], relatedTaskTypes: [], relatedRiskHintTypes: [] }
+    ]
+
+    const recommendations = recommendKnowledgeSnippets({
+      tasks: [],
+      riskHints: [],
+      profile: { arrivalDate: '2026-07-18' },
+      records: [],
+      today: new Date('2026-07-20T08:00:00.000Z'),
+      topics,
+      snippets,
+      limit: 3
+    })
+
+    assert.deepEqual(recommendations.map((snippet) => snippet.id), ['arrival-second', 'arrival-first', 'environment-first'])
+    assert.equal(recommendations[0].topicTitle, '自定义到家适应')
   }),
   test('recommendKnowledgeSnippets deduplicates snippets', () => {
     const recommendations = recommendKnowledgeSnippets({

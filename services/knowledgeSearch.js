@@ -16,6 +16,7 @@ const { daysBetween } = require('./date')
 /** @typedef {{type?: string, recordedAt?: DateInput}} KnowledgeRecord */
 /** @typedef {{topics?: KnowledgeTopic[], snippets?: KnowledgeSnippet[]}} SearchOptions */
 /** @typedef {{tasks?: KnowledgeTask[], riskHints?: KnowledgeRiskHint[], profile?: KnowledgeProfile | null, records?: KnowledgeRecord[], today?: DateInput, topics?: KnowledgeTopic[], snippets?: KnowledgeSnippet[], limit?: number}} RecommendationInput */
+/** @typedef {{searchQuery: string, searchResults: import('../types/core').KnowledgeSearchResult[], hasSearchResults: boolean}} KnowledgeSearchState */
 
 /** @param {KnowledgeTopic[]} topics */
 function topicMap(topics) {
@@ -134,6 +135,25 @@ function searchKnowledge(query, options = {}) {
     .sort((left, right) => right.score - left.score || left.topic.beginnerPriority - right.topic.beginnerPriority)
 }
 
+/** @param {string} query @param {SearchOptions} options @returns {KnowledgeSearchState} */
+function getKnowledgeSearchState(query, options = {}) {
+  const searchQuery = normalizeQuery(query)
+  if (!searchQuery) {
+    return {
+      searchQuery,
+      searchResults: [],
+      hasSearchResults: false
+    }
+  }
+
+  const searchResults = /** @type {import('../types/core').KnowledgeSearchResult[]} */ (searchKnowledge(searchQuery, options))
+  return {
+    searchQuery,
+    searchResults,
+    hasSearchResults: searchResults.length > 0
+  }
+}
+
 /** @param {KnowledgeProfile | null} profile @param {DateInput} today @returns {boolean} */
 function isWithinFirstSevenDays(profile, today) {
   if (!profile) return false
@@ -174,10 +194,10 @@ function recommendKnowledgeSnippets(input = {}) {
   }
 
   if (isWithinFirstSevenDays(profile, today)) {
-    for (const snippet of listSnippetsByTopicId('arrival-adjustment', snippets)) {
+    for (const snippet of listSnippetsByTopicId('arrival-adjustment', snippets, topics)) {
       recommendations.push(withTopic(snippet, topics, '到家适应期'))
     }
-    for (const snippet of listSnippetsByTopicId('environment-setup', snippets)) {
+    for (const snippet of listSnippetsByTopicId('environment-setup', snippets, topics)) {
       recommendations.push(withTopic(snippet, topics, '到家适应期'))
     }
   }
@@ -193,6 +213,7 @@ function recommendKnowledgeSnippets(input = {}) {
 }
 
 module.exports = {
+  getKnowledgeSearchState,
   listBeginnerTopics,
   listSnippetsByRecordType,
   listSnippetsByRiskHintType,

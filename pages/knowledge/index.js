@@ -1,5 +1,5 @@
 const { KNOWLEDGE_TOPICS } = require('../../data/knowledgeCards')
-const { listBeginnerTopics, searchKnowledge } = require('../../services/knowledgeSearch')
+const { getKnowledgeSearchState, listBeginnerTopics } = require('../../services/knowledgeSearch')
 
 const CATEGORIES = [
   { label: '全部', value: 'all' },
@@ -37,14 +37,7 @@ Page({
     })
   },
   onSearchInput(event) {
-    const searchQuery = String(event.detail.value || '').trim()
-    const results = searchKnowledge(searchQuery)
-    const searchResults = Array.isArray(results) && results[0] && results[0].snippet ? results : []
-    this.setData({
-      searchQuery,
-      searchResults,
-      hasSearchResults: searchResults.length > 0
-    })
+    this.setData(getKnowledgeSearchState(event.detail.value))
   },
   clearSearch() {
     this.setData({
